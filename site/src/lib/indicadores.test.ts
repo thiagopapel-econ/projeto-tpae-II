@@ -13,6 +13,9 @@ const dados = parseDados({
   pais: ler(ARQUIVOS.pais),
   consolidado: ler(ARQUIVOS.consolidado),
   ibge: ler(ARQUIVOS.ibge),
+  barreiras: ler(ARQUIVOS.barreiras),
+  frequencia: ler(ARQUIVOS.frequencia),
+  fontes: ler(ARQUIVOS.fontes),
 });
 const ind = calcularIndicadores(dados);
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -37,6 +40,41 @@ describe("frente 1: ligação ao código IBGE", () => {
     expect(dados.ibge.filter((m) => m.exportador_2021_2025)).toHaveLength(48);
     expect(dados.ibge.filter((m) => m.exportador_2026)).toHaveLength(25);
     expect(dados.consolidado.find((c) => c.municipio_chave === "serido|pb")!.codigo_ibge).toBe("2515401");
+  });
+});
+
+describe("frente 3: codificação documental das barreiras", () => {
+  const freq = Object.fromEntries(dados.frequencia.map((f) => [f.categoria, f]));
+  it("22 registros com id único; 18 na frequência; só SIS02 fica de fora", () => {
+    expect(dados.barreiras).toHaveLength(22);
+    expect(new Set(dados.barreiras.map((b) => b.id_registro)).size).toBe(22);
+    const dentro = dados.barreiras.filter((b) => b.entra_na_frequencia === "Sim");
+    expect(dentro).toHaveLength(18);
+    expect([...new Set(dados.barreiras.filter((b) => b.entra_na_frequencia === "Não").map((b) => b.id_fonte))]).toEqual(["SIS02"]);
+  });
+  it("frequência recalculada a partir da base codificada bate com a tabela publicada", () => {
+    const dentro = dados.barreiras.filter((b) => b.entra_na_frequencia === "Sim");
+    for (const f of dados.frequencia) {
+      const regs = dentro.filter((b) => b.categoria === f.categoria);
+      expect(f.mencoes_documentadas).toBe(regs.length);
+      expect(f.fontes_distintas).toBe(new Set(regs.map((b) => b.id_fonte)).size);
+      expect(f.participacao_pct).toBeCloseTo((100 * regs.length) / 18, 1);
+      expect(f.frequencia_fontes_pct).toBeCloseTo((100 * f.fontes_distintas) / 4, 1);
+      expect(f.mencoes_por_documento).toBeCloseTo(regs.length / 8, 3);
+    }
+  });
+  it("valores esperados por categoria", () => {
+    expect(Object.keys(freq).sort()).toEqual(["Burocrático-documental", "Capacitação", "Financeira",
+      "Informacional", "Logística", "Regulatório-sanitária"]);
+    expect([freq["Financeira"].mencoes_documentadas, freq["Financeira"].participacao_pct]).toEqual([4, 22.2]);
+    expect(freq["Regulatório-sanitária"].participacao_pct).toBe(11.1);
+    expect(freq["Capacitação"].fontes_distintas).toBe(3);
+    expect(freq["Logística"].fontes_distintas).toBe(1);
+  });
+  it("inventário: 8 fontes; SEB02, APX02 e SIS01 sem ocorrências", () => {
+    expect(dados.fontes).toHaveLength(8);
+    expect(dados.fontes.filter((f) => f.registros_codificados === 0).map((f) => f.id_fonte).sort())
+      .toEqual(["APX02", "SEB02", "SIS01"]);
   });
 });
 

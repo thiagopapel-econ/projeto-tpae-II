@@ -75,11 +75,57 @@ export interface LinhaIbge {
   n_paises_2026: number | null;
 }
 
+/** Frente 3: codificação documental das barreiras (codigo/e09_frente3_barreiras.py). */
+export interface LinhaBarreira {
+  id_registro: string;
+  id_fonte: string;
+  instituicao: string;
+  categoria: string;
+  tipo_evidencia: string;
+  entra_na_frequencia: "Sim" | "Não";
+  barreira_ou_etapa: string;
+  trecho_evidencia: string;
+  percentual_citado: number | null;
+  base_do_percentual: string;
+  localizacao_no_documento: string;
+  solucao_ou_ferramenta: string;
+  natureza_da_evidencia: string;
+}
+
+export interface LinhaFrequencia {
+  categoria: string;
+  mencoes_documentadas: number;
+  fontes_distintas: number;
+  participacao_pct: number;
+  frequencia_fontes_pct: number;
+  mencoes_por_documento: number;
+  fontes_que_citam: string;
+  total_mencoes: number;
+  total_fontes_com_registro: number;
+  total_documentos_analisados: number;
+}
+
+export interface LinhaFonte {
+  id_fonte: string;
+  instituicao: string;
+  titulo: string;
+  tipo: string;
+  data_ano: string;
+  url: string;
+  escopo_e_observacao: string;
+  registros_codificados: number;
+  registros_na_frequencia: number;
+  uso_na_pesquisa: string;
+}
+
 export interface Dados {
   produto: LinhaProduto[];
   pais: LinhaPais[];
   consolidado: (LinhaConsolidado & { codigo_ibge: string | null })[];
   ibge: LinhaIbge[];
+  barreiras: LinhaBarreira[];
+  frequencia: LinhaFrequencia[];
+  fontes: LinhaFonte[];
 }
 
 export const ARQUIVOS = {
@@ -87,7 +133,26 @@ export const ARQUIVOS = {
   pais: "exportacoes_municipio_pais_2026.csv",
   consolidado: "exportacoes_municipio_consolidado.csv",
   ibge: "municipios_pb_ibge.csv",
+  barreiras: "barreiras_codificadas.csv",
+  frequencia: "frequencia_barreiras.csv",
+  fontes: "fontes_pesquisa.csv",
 } as const;
+
+// Tabelas da Frente 3: só estas colunas são numéricas; as demais são texto.
+const NUMERICAS = new Set(["percentual_citado", "mencoes_documentadas", "fontes_distintas", "participacao_pct",
+  "frequencia_fontes_pct", "mencoes_por_documento", "total_mencoes", "total_fontes_com_registro",
+  "total_documentos_analisados", "registros_codificados", "registros_na_frequencia"]);
+
+function lerCSVTexto<T>(texto: string): T[] {
+  const r = Papa.parse<Record<string, string>>(texto.replace(/^\uFEFF/, ""), { header: true, skipEmptyLines: true });
+  return r.data.map((linha) => {
+    const o: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(linha)) {
+      o[k] = v === "" ? null : NUMERICAS.has(k) ? Number(v) : v;
+    }
+    return o as T;
+  });
+}
 
 // Colunas que são códigos (texto) mesmo parecendo números.
 const TEXTO = new Set(["sh4", "capitulo_sh2", "produto_principal_sh4", "codigo_ibge",
@@ -125,6 +190,9 @@ export function parseDados(textos: Record<keyof typeof ARQUIVOS, string>): Dados
     consolidado: lerCSV<LinhaConsolidado>(textos.consolidado)
       .map((c) => ({ ...c, codigo_ibge: codigo.get(c.municipio_chave) ?? null })),
     ibge,
+    barreiras: lerCSVTexto<LinhaBarreira>(textos.barreiras),
+    frequencia: lerCSVTexto<LinhaFrequencia>(textos.frequencia),
+    fontes: lerCSVTexto<LinhaFonte>(textos.fontes),
   };
 }
 
@@ -134,11 +202,7 @@ export async function carregarDados(base = `${import.meta.env.BASE_URL}dados/`):
     if (!r.ok) throw new Error(`Falha ao carregar ${f} (${r.status})`);
     return r.text();
   };
-  const [produto, pais, consolidado, ibge] = await Promise.all([
-    buscar(ARQUIVOS.produto),
-    buscar(ARQUIVOS.pais),
-    buscar(ARQUIVOS.consolidado),
-    buscar(ARQUIVOS.ibge),
-  ]);
-  return parseDados({ produto, pais, consolidado, ibge });
+  const chaves = Object.keys(ARQUIVOS) as (keyof typeof ARQUIVOS)[];
+  const textos = await Promise.all(chaves.map((k) => buscar(ARQUIVOS[k])));
+  return parseDados(Object.fromEntries(chaves.map((k, i) => [k, textos[i]])) as Record<keyof typeof ARQUIVOS, string>);
 }

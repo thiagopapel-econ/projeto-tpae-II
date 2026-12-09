@@ -1,0 +1,39 @@
+FRENTE 3 – TPAE II / CORECON-PB (versão revisada)
+
+Arquivos
+- dados/tratados/barreiras_codificadas.csv: 22 registros com identificador único (id_registro, ex.: CNI01-03),
+  fonte (id_fonte), categoria com a nomenclatura oficial do projeto, tipo de evidência e coluna
+  entra_na_frequencia (Sim/Não), que torna a contagem auditável. Também traz o percentual citado e a sua base.
+- dados/tratados/frequencia_barreiras.csv: frequência por categoria, com três medidas (ver abaixo).
+- dados/tratados/fontes_pesquisa.csv: inventário dos 8 materiais, com nº de registros e uso de cada fonte.
+- relatorio/frente3/analise_frente3.docx: metodologia, resultados, recomendações, limitações e referências.
+- relatorio/frente3/roteiro_exportacao.docx: roteiro geral para PMEs.
+- dados/brutos/frente3_entrega_original/: entrega original da equipe, preservada sem alterações.
+Reprodução: python codigo/e09_frente3_barreiras.py (tabelas e testes) e python codigo/e09_frente3_documentos.py (textos).
+
+Regra de contagem
+Entram na frequência as barreiras relatadas, os problemas institucionais e as necessidades de preparação
+(18 registros). Ficam de fora apenas as 4 etapas ou exigências operacionais dos manuais do Siscomex (SIS02).
+
+Medidas
+- participacao_pct: menções da categoria ÷ 18 (total de menções).
+- frequencia_fontes_pct: fontes distintas que citam a categoria ÷ 4 (fontes com registro na frequência).
+- mencoes_por_documento: menções da categoria ÷ 8 documentos analisados (fórmula do Quadro 1 do E07).
+
+Resultado
+  Burocrático-documental    3 menções   16,7%   2 de 4 fontes   50,0%   0,375 por documento
+  Logística                 3 menções   16,7%   1 de 4 fontes   25,0%   0,375 por documento
+  Financeira                4 menções   22,2%   2 de 4 fontes   50,0%   0,500 por documento
+  Informacional             3 menções   16,7%   2 de 4 fontes   50,0%   0,375 por documento
+  Regulatório-sanitária     2 menções   11,1%   1 de 4 fontes   25,0%   0,250 por documento
+  Capacitação               3 menções   16,7%   3 de 4 fontes   75,0%   0,375 por documento
+
+ATENÇÃO METODOLÓGICA
+- Concentração: 13 dos 18 registros (72,2%) vêm da pesquisa CNI (2025); Logística e Regulatório-sanitária
+  aparecem apenas nela.
+- A pesquisa CNI é nacional e seus percentuais não representam especificamente as PMEs da Paraíba. Os percentuais
+  têm bases diferentes (total de empresas; empresas que enfrentaram barreiras no destino; empresas que não usaram
+  instrumentos de financiamento) e não devem ser comparados entre si. Ver a coluna base_do_percentual.
+- Os manuais do Siscomex descrevem obrigações e etapas, não barreiras empíricas: por isso ficam fora da frequência.
+- SEB02, APX02 e SIS01 não geraram ocorrências codificadas; foram usadas como base para as soluções e o roteiro.
+- Revisar datas, paginação impressa e eventuais atualizações normativas antes da entrega final.

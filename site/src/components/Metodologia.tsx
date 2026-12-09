@@ -11,6 +11,7 @@ const PIPELINE = [
   { t: "Tratamento (E05)", d: "Python + pandas: leitura como texto (preserva o SH4 \"0807\"), chave municipal padronizada, formato largo → longo, sem exclusões nem imputações." },
   { t: "57 testes", d: "Contagens, totais, chaves e consistência comparados às bases originais. O notebook interrompe a execução se algum falhar: 57/57 aprovados." },
   { t: "Indicadores (E07)", d: "e07_figuras.py lê apenas as tabelas tratadas e calcula participações, CR3, HHI, frequência de registro e diversificação." },
+  { t: "Barreiras (Frente 3)", d: "e09_frente3_barreiras.py padroniza a codificação de 8 documentos (22 registros, 18 na contagem) e calcula a frequência por categoria (15 testes)." },
   { t: "Código IBGE", d: "e08_chave_ibge.py liga a chave municipal aos 223 códigos IBGE da PB (13 testes) e gera municipios_pb_ibge.csv, base para RAIS e CNPJ." },
   { t: "Este portal", d: "Recalcula os mesmos indicadores no navegador a partir dos CSVs de dados/tratados/, com teste automatizado de fidelidade ao relatório." },
 ];
@@ -22,6 +23,7 @@ const INDICADORES = [
   ["Frequência de registro", "Nº de anos 2021–2025 com FOB > 0", "5 = regular; 1–4 = intermitente (margem extensiva)"],
   ["Diversificação", "Nº de SH4 distintos e de países de destino", "Maior = pauta menos dependente de um produto ou mercado"],
   ["Preço médio implícito", "FOB ÷ kg líquido, se kg > 0", "US$/kg; comparável apenas dentro do mesmo SH4"],
+  ["Frequência de barreiras", "Menções da categoria ÷ nº de documentos analisados (8)", "Barreiras mais documentadas → conteúdo prioritário do roteiro; acompanhada da participação nas menções (÷ 18) e da frequência por fontes distintas (÷ 4)"],
 ];
 
 export function Metodologia({ ind }: { ind: Indicadores }) {
@@ -50,7 +52,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
       </div>
 
       <h3 className="mt-14 text-xl font-semibold text-white">Pipeline reprodutível</h3>
-      <ol className="mt-5 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <ol className="mt-5 grid gap-4 md:grid-cols-3 xl:grid-cols-4">
         {PIPELINE.map((p, i) => (
           <li key={p.t} className="relative rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-royal text-sm font-bold text-white">{i + 1}</span>
@@ -70,6 +72,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
           ["Notebook E05 (tratamento + 57 testes)", `${REPO}/blob/main/codigo/E05_tratamento_dados.ipynb`],
           ["Script e07_figuras.py", `${REPO}/blob/main/codigo/e07_figuras.py`],
           ["Script e08_chave_ibge.py", `${REPO}/blob/main/codigo/e08_chave_ibge.py`],
+          ["Script e09_frente3_barreiras.py", `${REPO}/blob/main/codigo/e09_frente3_barreiras.py`],
           ["Dicionário de dados", `${REPO}/blob/main/dados/tratados/dicionario_dados.csv`],
           ["Relatório preliminar (PDF)", `${REPO}/blob/main/relatorio/E07_equipe03_preliminar.pdf`],
         ].map(([r, u]) => (
@@ -88,7 +91,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
             {INDICADORES.map(([a, b, c]) => (
               <tr key={a}><td className="px-4 py-3 font-semibold text-white">{a}</td><td className="px-4 py-3 font-mono text-xs text-blue-200">{b}</td><td className="px-4 py-3 text-slate-300">{c}</td></tr>
             ))}
-            {["Universo de PMEs", "Razão de presença exportadora", "Emprego e remuneração", "Frequência de barreiras"].map((a) => (
+            {["Universo de PMEs", "Razão de presença exportadora", "Emprego e remuneração"].map((a) => (
               <tr key={a}><td className="px-4 py-3 font-semibold text-white">{a}</td><td className="px-4 py-3" colSpan={2}><EmAtualizacao /></td></tr>
             ))}
           </tbody>
@@ -114,7 +117,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
           </div>
           <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
             <li><strong className="text-white">RAIS e CNPJ:</strong> universo de PMEs em setores comercializáveis, razão de presença exportadora e associação com emprego formal (objetivo ii).</li>
-            <li><strong className="text-white">Codificação documental:</strong> Sebrae, ApexBrasil, Portal Único Siscomex e CNI nas seis categorias de barreira e roteiro de etapas (objetivo iii).</li>
+            <li><strong className="text-white">Codificação documental:</strong> <span className="text-emerald-300">concluída (Frente 3)</span> — 8 documentos, 18 registros na contagem. Pendente: conferir datas, paginação e atualizações normativas nas fontes.</li>
             <li><strong className="text-white">Comex Stat mensal:</strong> reextrair as bases com detalhamento mensal para comparar 2026 com anos anteriores. <span className="text-emerald-300">(A ligação ao código IBGE já foi concluída.)</span></li>
             <li><strong className="text-white">Validações:</strong> conferência com os painéis estaduais do MDIC e definição do critério de porte.</li>
           </ul>

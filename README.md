@@ -50,7 +50,7 @@ O objetivo é subsidiar o **CORECON-PB** na escolha de municípios e setores pri
 | **Cadastro Aberto de CNPJ** *(Receita Federal)* | Universo de empresas por porte (ME/EPP) e setor comercializável | Próxima etapa |
 | **IBGE** | Código oficial de 7 dígitos dos 223 municípios da PB | Concluído — Ligado às bases tratadas (`e08_chave_ibge.py`) |
 | **IBGE / CONCLA** | Tabela de correspondência `NCM × CNAE 2.0` | Próxima etapa |
-| **Documentos Institucionais** *(Sebrae, ApexBrasil, Siscomex, CNI)* | Etapas do processo exportador e frequência de barreiras documentadas | Próxima etapa |
+| **Documentos Institucionais** *(Sebrae, ApexBrasil, Siscomex, CNI)* | Etapas do processo exportador e frequência de barreiras documentadas | Concluído — 8 documentos codificados (`e09_frente3_barreiras.py`) |
 
 ---
 
@@ -62,10 +62,13 @@ projeto-tpae-II/
 ├── codigo/
 │   ├── E05_tratamento_dados.ipynb      # Limpeza, padronização e 57 testes de integridade (Entrega 5)
 │   ├── e07_figuras.py                  # Cálculo de indicadores, figuras e Tabela 1 da Entrega 7
-│   └── e08_chave_ibge.py               # Ligação da chave municipal ao código IBGE (13 testes)
+│   ├── e08_chave_ibge.py               # Ligação da chave municipal ao código IBGE (13 testes)
+│   ├── e09_frente3_barreiras.py        # Frente 3: padronização da codificação e frequência de barreiras (15 testes)
+│   └── e09_frente3_documentos.py       # Frente 3: análise, roteiro e LEIA-ME gerados a partir das tabelas
 ├── dados/
 │   ├── referencia/                     # municipios_ibge_pb.csv: 223 municípios, código IBGE e chave
 │   ├── brutos/                         # Planilhas originais do Comex Stat (imutáveis)
+│   │   ├── frente3_entrega_original/   # Entrega original da Frente 3 (CSV e DOCX), preservada sem alterações
 │   │   ├── H_EXPORTACAO_POR_MUNICIPIO_2021-01_2025-12_DT20261022.xlsx
 │   │   └── H_EXPORTACAO_POR_MUNICIPIO_2026-01_2026-12_DT20261022.xlsx
 │   └── tratados/                       # Bases limpas e validadas, prontas para análise
@@ -74,6 +77,9 @@ projeto-tpae-II/
 │       ├── exportacoes_municipio_consolidado.csv
 │       ├── base_processada_exportacoes_PB.xlsx
 │       ├── municipios_pb_ibge.csv      # 223 municípios com código IBGE e presença exportadora
+│       ├── barreiras_codificadas.csv   # Frente 3: 22 registros (18 na frequência), com id único
+│       ├── frequencia_barreiras.csv    # Frente 3: frequência por categoria (3 medidas)
+│       ├── fontes_pesquisa.csv         # Frente 3: inventário dos 8 documentos
 │       └── dicionario_dados.csv        # Dicionário completo das variáveis
 ├── site/                               # Portal web (React + Vite + TS): painel e trilha para PMEs
 ├── docs/                               # Material de fundamentação (Incoterms, MRE, documentos básicos)
@@ -81,7 +87,8 @@ projeto-tpae-II/
     ├── E03_equipe03_plano.pdf
     ├── E05_equipe03_qualidade_dados.pdf
     ├── E07_equipe03_preliminar.pdf
-    └── figuras/                        # Figuras 1–5 e tabela1_descritivas.csv (geradas por e07_figuras.py)
+    ├── figuras/                        # Figuras 1–5 e tabela1_descritivas.csv (geradas por e07_figuras.py)
+    └── frente3/                        # Análise documental, roteiro para PMEs e LEIA-ME (gerados por e09)
 ```
 
 ---
@@ -99,7 +106,14 @@ projeto-tpae-II/
    python codigo/e08_chave_ibge.py dados
    ```
    Valida a correspondência (13 testes) e grava `dados/tratados/municipios_pb_ibge.csv` sem alterar as tabelas da E05.
-4. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
+4. **Barreiras (frente 3):**
+   ```bash
+   pip install python-docx
+   python codigo/e09_frente3_barreiras.py dados
+   python codigo/e09_frente3_documentos.py
+   ```
+   O primeiro padroniza a codificação (15 testes) e grava as três tabelas em `dados/tratados/`; o segundo gera a análise, o roteiro e o LEIA-ME em `relatorio/frente3/` a partir dessas tabelas.
+5. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
 
 Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entrada. Ao ler os CSVs, use `dtype=str` para os códigos SH4, para preservar o zero à esquerda (ex.: `"0807"`).
 
@@ -114,7 +128,7 @@ Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entr
 - [x] Ligação da chave municipal ao código IBGE (`e08_chave_ibge.py`; 48/48 exportadores ligados)
 - [ ] Reextração do Comex Stat com detalhamento mensal
 - [ ] RAIS e CNPJ: universo de PMEs, razão de presença exportadora e associação com emprego formal
-- [ ] Codificação documental das etapas e barreiras e roteiro de preparação para exportar
+- [x] Codificação documental das etapas e barreiras e roteiro de preparação para exportar (Frente 3; 18 registros na frequência)
 - [ ] Relatório final
 
 ---

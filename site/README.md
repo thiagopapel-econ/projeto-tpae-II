@@ -52,10 +52,12 @@ site/
         └── pme/ (Trilha [checklist salvo no navegador], Barreiras, Diretorio)
 ```
 
+O radar de barreiras lê `barreiras_codificadas.csv`, `frequencia_barreiras.csv` e `fontes_pesquisa.csv`
+(Frente 3); o teste recalcula a frequência a partir da base codificada.
+
 ## Conteúdo pendente (selo "Em atualização — Entrega Final")
 
 - Universo de PMEs, razão de presença exportadora e emprego/remuneração (RAIS + CNPJ).
-- Frequência de menções por categoria de barreira (codificação documental).
 
 ## Publicação
 

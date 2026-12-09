@@ -3,8 +3,9 @@ import { EmAtualizacao } from "./ui/Selos";
 import { Trilha } from "./pme/Trilha";
 import { Barreiras } from "./pme/Barreiras";
 import { Diretorio } from "./pme/Diretorio";
+import type { Dados } from "../lib/dados";
 
-export function SecaoPMEs() {
+export function SecaoPMEs({ dados }: { dados: Dados }) {
   return (
     <Secao id="pmes" sobretitulo="Portal das PMEs" titulo="Trilha de Preparação para Exportar"
       intro={<>Exportar tem um <strong>custo fixo de entrada</strong> que não depende do volume vendido: habilitação, adequação a normas,
@@ -12,7 +13,7 @@ export function SecaoPMEs() {
         <strong> informação</strong> — saber quais etapas cumprir, quais documentos reunir e quais apoios existem. Esta trilha reúne isso em um só lugar.</>}>
       <div className="space-y-16">
         <Trilha />
-        <Barreiras />
+        <Barreiras dados={dados} />
         <Diretorio />
         <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">

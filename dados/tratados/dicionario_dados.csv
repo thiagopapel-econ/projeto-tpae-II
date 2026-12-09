@@ -75,3 +75,36 @@ municipios_pb_ibge,anos_com_registro_2021_2025,inteiro anulável,anos,Nº de ano
 municipios_pb_ibge,n_produtos_sh4_2021_2025,inteiro anulável,unidades,Nº de produtos SH4 distintos em 2021-2025,exportacoes_municipio_consolidado
 municipios_pb_ibge,fob_2026,inteiro anulável,US$ FOB correntes,FOB de 2026 (possivelmente parcial); vazio = sem registro,exportacoes_municipio_consolidado
 municipios_pb_ibge,n_paises_2026,inteiro anulável,unidades,Nº de países de destino em 2026,exportacoes_municipio_consolidado
+barreiras_codificadas,id_registro,texto,-,Identificador único do registro: código da fonte + nº sequencial (ex.: CNI01-03),id_fonte + ordem do registro na entrega original
+barreiras_codificadas,id_fonte,texto,-,Código da fonte no inventário (fontes_pesquisa.id_fonte),coluna id_registro da entrega original
+barreiras_codificadas,instituicao,texto,-,Instituição autora do documento,entrega original
+barreiras_codificadas,categoria,texto,-,"Uma das 6 categorias de barreira do projeto (E07, seção 2.2), com acentuação padrão","entrega original, grafia sem acento convertida"
+barreiras_codificadas,tipo_evidencia,texto,-,"Tipo de evidência: 'Barreira relatada por empresas exportadoras', 'Problema institucional documentado', 'Necessidade de preparação' ou 'Etapa ou exigência operacional'",derivado da fonte e de natureza_da_evidencia
+barreiras_codificadas,entra_na_frequencia,texto (Sim/Não),-,'Não' apenas para etapas/exigências operacionais dos manuais do Siscomex (SIS02); 'Sim' para os demais 18 registros,regra de contagem da Frente 3
+barreiras_codificadas,barreira_ou_etapa,texto,-,"Descrição curta da barreira, necessidade ou etapa",entrega original
+barreiras_codificadas,trecho_evidencia,texto,-,Trecho do documento que sustenta o registro (texto não alterado),entrega original
+barreiras_codificadas,percentual_citado,decimal,%,Percentual citado no trecho de evidência (só pesquisa CNI); vazio = sem percentual,extraído de trecho_evidencia
+barreiras_codificadas,base_do_percentual,texto,-,Denominador do percentual citado; bases diferentes não são comparáveis entre si,classificação a partir de trecho_evidencia
+barreiras_codificadas,localizacao_no_documento,texto,-,Seção/página no documento (paginação aproximada quando indicado),entrega original
+barreiras_codificadas,solucao_ou_ferramenta,texto,-,Solução ou instrumento de apoio associado,entrega original
+barreiras_codificadas,natureza_da_evidencia,texto,-,"Descrição livre da natureza da evidência, como registrada pela equipe",entrega original
+frequencia_barreiras,categoria,texto,-,Categoria de barreira (6 categorias do projeto),barreiras_codificadas.categoria
+frequencia_barreiras,mencoes_documentadas,inteiro,registros,Nº de registros da categoria que entram na frequência,contagem com entra_na_frequencia = 'Sim'
+frequencia_barreiras,fontes_distintas,inteiro,documentos,Nº de documentos distintos que citam a categoria,contagem distinta de id_fonte
+frequencia_barreiras,participacao_pct,decimal,%,Participação da categoria no total de menções,100 * mencoes_documentadas / total_mencoes
+frequencia_barreiras,frequencia_fontes_pct,decimal,%,Parcela das fontes com registro na frequência que citam a categoria,100 * fontes_distintas / total_fontes_com_registro
+frequencia_barreiras,mencoes_por_documento,decimal,menções por documento,Indicador do Quadro 1 do E07,mencoes_documentadas / total_documentos_analisados
+frequencia_barreiras,fontes_que_citam,texto,-,Códigos das fontes que citam a categoria,lista de id_fonte
+frequencia_barreiras,total_mencoes,inteiro,registros,Total de registros na frequência (18),registros com entra_na_frequencia = 'Sim'
+frequencia_barreiras,total_fontes_com_registro,inteiro,documentos,Fontes com ao menos um registro na frequência (4),contagem distinta de id_fonte
+frequencia_barreiras,total_documentos_analisados,inteiro,documentos,Documentos do inventário (8),linhas de fontes_pesquisa
+fontes_pesquisa,id_fonte,texto,-,Código da fonte,entrega original
+fontes_pesquisa,instituicao,texto,-,Instituição autora,entrega original
+fontes_pesquisa,titulo,texto,-,Título do documento,entrega original
+fontes_pesquisa,tipo,texto,-,Tipo de documento,entrega original
+fontes_pesquisa,data_ano,texto,-,Data ou ano do documento; 's.d.' = sem data,entrega original
+fontes_pesquisa,url,texto,-,Endereço eletrônico consultado,entrega original
+fontes_pesquisa,escopo_e_observacao,texto,-,Escopo e observações sobre a evidência consultada,entrega original (descrição de SIS02 sem contagem de etapas)
+fontes_pesquisa,registros_codificados,inteiro,registros,Nº de registros da fonte em barreiras_codificadas,contagem por id_fonte
+fontes_pesquisa,registros_na_frequencia,inteiro,registros,Nº de registros da fonte que entram na frequência,contagem com entra_na_frequencia = 'Sim'
+fontes_pesquisa,uso_na_pesquisa,texto,-,"'Codificação de barreiras', 'Etapas operacionais do roteiro' ou 'Base para soluções e roteiro (sem ocorrências codificadas)'",derivado das contagens

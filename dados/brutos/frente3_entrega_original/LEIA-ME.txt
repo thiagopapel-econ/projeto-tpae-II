@@ -1,0 +1,13 @@
+FRENTE 3 – TPAE II / CORECON-PB
+Arquivos:
+- barreiras_codificadas.csv: 22 registros, incluindo barreiras, necessidades de preparação e etapas/exigências oficiais.
+- frequencia_barreiras.csv: frequência apenas das barreiras/necessidades documentadas; não inclui etapas operacionais dos manuais.
+- fontes_pesquisa.csv: inventário dos oito materiais selecionados.
+- analise_frente3.docx: metodologia, resultados, recomendações, limitações e referências.
+- roteiro_exportacao.docx: roteiro geral para PMEs.
+
+ATENÇÃO METODOLÓGICA:
+A pesquisa CNI é nacional e seus percentuais não representam especificamente as PMEs da Paraíba.
+Os manuais do Siscomex descrevem obrigações e etapas, não necessariamente barreiras empíricas. Por isso, tais registros foram marcados como exigência/etapa e excluídos da frequência principal.
+A categoria no CSV mantém a grafia padronizada sem acentos para facilitar processamento. O relatório usa a nomenclatura definida pelo projeto.
+Revisar datas, paginação impressa e eventuais atualizações normativas antes da entrega final.

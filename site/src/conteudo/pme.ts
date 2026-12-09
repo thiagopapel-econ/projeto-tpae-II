@@ -93,52 +93,46 @@ export interface Barreira {
   id: string;
   categoria: string;
   descricao: string;
-  exemplos: string[];
   etapa: string; // id da etapa da trilha relacionada
 }
 
-/** Seis categorias definidas no relatório preliminar (E07, seção 2.2), com base em CNI (2025). */
+/** Seis categorias definidas no relatório preliminar (E07, seção 2.2). Os registros e a frequência
+ *  vêm de dados/tratados/barreiras_codificadas.csv e frequencia_barreiras.csv (Frente 3). */
 export const BARREIRAS: Barreira[] = [
   {
     id: "burocratica",
     categoria: "Burocrático-documental",
     descricao: "Excesso de documentos, procedimentos aduaneiros e falta de janela única de inspeções.",
-    exemplos: ["Burocracia aduaneira", "Excesso de documentos", "Ausência de janela única de inspeções"],
     etapa: "radar",
   },
   {
     id: "logistica",
     categoria: "Logística",
     descricao: "Custo e disponibilidade de transporte, infraestrutura portuária e acesso a rotas.",
-    exemplos: ["Logística e infraestrutura", "Frete internacional", "Escolha de porto e modal"],
     etapa: "logistica",
   },
   {
     id: "financeira",
     categoria: "Financeira",
     descricao: "Custo do crédito, capital de giro durante o ciclo de exportação e risco cambial.",
-    exemplos: ["Juros elevados", "Capital de giro", "Risco de câmbio e de não recebimento"],
     etapa: "cambio",
   },
   {
     id: "informacional",
     categoria: "Informacional",
     descricao: "Desconhecimento de mercados, compradores, etapas e instrumentos de apoio — a parcela do custo fixo que o CORECON-PB pode reduzir.",
-    exemplos: ["Quais mercados demandam o produto", "Quais etapas cumprir", "Quais apoios existem"],
     etapa: "ncm",
   },
   {
     id: "regulatoria",
     categoria: "Regulatório-sanitária",
     descricao: "Normas técnicas, sanitárias e fitossanitárias e exigências de certificação no destino.",
-    exemplos: ["Certificação sanitária/fitossanitária", "Rotulagem e embalagem", "Normas técnicas do destino"],
     etapa: "adequacao",
   },
   {
     id: "capacitacao",
     categoria: "Capacitação",
     descricao: "Falta de pessoal treinado em comércio exterior, negociação internacional e idiomas.",
-    exemplos: ["Equipe sem experiência em comex", "Negociação internacional", "Gestão de contratos"],
     etapa: "logistica",
   },
 ];

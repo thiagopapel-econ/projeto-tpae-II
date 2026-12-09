@@ -39,7 +39,7 @@ export default function App() {
                 <div className="min-w-0 xl:col-span-2"><TabelaExploratoria dados={dados} /></div>
               </div>
             </Secao>
-            <div className="bg-white"><SecaoPMEs /></div>
+            <div className="bg-white"><SecaoPMEs dados={dados} /></div>
             <Metodologia ind={ind} />
           </>
         )}
