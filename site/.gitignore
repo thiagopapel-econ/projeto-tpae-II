@@ -2,3 +2,4 @@ node_modules/
 dist/
 # cópia gerada de ../dados/tratados (fonte única de verdade)
 public/dados/
+*.tsbuildinfo
