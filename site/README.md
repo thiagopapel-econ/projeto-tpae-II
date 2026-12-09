@@ -25,7 +25,7 @@ cd site
 npm install
 npm run dev        # http://localhost:5173
 npm test           # teste de fidelidade aos números do relatório
-npm run build      # gera dist/ (base relativa: funciona em GitHub Pages ou qualquer servidor estático)
+npm run build      # gera dist/ com base /projeto-tpae-II/ (GitHub Pages)
 ```
 
 ## Estrutura
@@ -56,3 +56,9 @@ site/
 
 - Universo de PMEs, razão de presença exportadora e emprego/remuneração (RAIS + CNPJ).
 - Frequência de menções por categoria de barreira (codificação documental).
+
+## Publicação
+
+`.github/workflows/deploy.yml` roda os testes, compila `site/` e publica `site/dist/` no GitHub Pages
+a cada push na `main` (também pode ser disparado manualmente). Pré-requisito único: em
+*Settings → Pages*, definir **Source = GitHub Actions**. Endereço: `https://thiagopapel-econ.github.io/projeto-tpae-II/`.
