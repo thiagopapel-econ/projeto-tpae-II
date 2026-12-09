@@ -59,20 +59,39 @@ export interface LinhaConsolidado {
   part_pais_principal_pct: number | null;
 }
 
+/** Frente 1: os 223 municípios da PB ligados ao código IBGE (codigo/e08_chave_ibge.py). */
+export interface LinhaIbge {
+  codigo_ibge: string;
+  municipio_nome_ibge: string;
+  municipio_chave: string;
+  municipio_nome_comex: string | null;
+  nome_diverge_comex: boolean;
+  exportador_2021_2025: boolean;
+  exportador_2026: boolean;
+  fob_total_2021_2025: number | null;
+  anos_com_registro_2021_2025: number | null;
+  n_produtos_sh4_2021_2025: number | null;
+  fob_2026: number | null;
+  n_paises_2026: number | null;
+}
+
 export interface Dados {
   produto: LinhaProduto[];
   pais: LinhaPais[];
-  consolidado: LinhaConsolidado[];
+  consolidado: (LinhaConsolidado & { codigo_ibge: string | null })[];
+  ibge: LinhaIbge[];
 }
 
 export const ARQUIVOS = {
   produto: "exportacoes_municipio_produto_2021_2025.csv",
   pais: "exportacoes_municipio_pais_2026.csv",
   consolidado: "exportacoes_municipio_consolidado.csv",
+  ibge: "municipios_pb_ibge.csv",
 } as const;
 
 // Colunas que são códigos (texto) mesmo parecendo números.
-const TEXTO = new Set(["sh4", "capitulo_sh2", "produto_principal_sh4"]);
+const TEXTO = new Set(["sh4", "capitulo_sh2", "produto_principal_sh4", "codigo_ibge",
+  "municipio_nome_ibge", "municipio_nome_comex"]);
 
 function lerCSV<T>(texto: string): T[] {
   const r = Papa.parse<Record<string, string>>(texto.replace(/^﻿/, ""), {
@@ -97,11 +116,15 @@ function lerCSV<T>(texto: string): T[] {
   });
 }
 
-export function parseDados(textos: { produto: string; pais: string; consolidado: string }): Dados {
+export function parseDados(textos: Record<keyof typeof ARQUIVOS, string>): Dados {
+  const ibge = lerCSV<LinhaIbge>(textos.ibge);
+  const codigo = new Map(ibge.map((m) => [m.municipio_chave, m.codigo_ibge]));
   return {
     produto: lerCSV<LinhaProduto>(textos.produto),
     pais: lerCSV<LinhaPais>(textos.pais),
-    consolidado: lerCSV<LinhaConsolidado>(textos.consolidado),
+    consolidado: lerCSV<LinhaConsolidado>(textos.consolidado)
+      .map((c) => ({ ...c, codigo_ibge: codigo.get(c.municipio_chave) ?? null })),
+    ibge,
   };
 }
 
@@ -111,10 +134,11 @@ export async function carregarDados(base = `${import.meta.env.BASE_URL}dados/`):
     if (!r.ok) throw new Error(`Falha ao carregar ${f} (${r.status})`);
     return r.text();
   };
-  const [produto, pais, consolidado] = await Promise.all([
+  const [produto, pais, consolidado, ibge] = await Promise.all([
     buscar(ARQUIVOS.produto),
     buscar(ARQUIVOS.pais),
     buscar(ARQUIVOS.consolidado),
+    buscar(ARQUIVOS.ibge),
   ]);
-  return parseDados({ produto, pais, consolidado });
+  return parseDados({ produto, pais, consolidado, ibge });
 }

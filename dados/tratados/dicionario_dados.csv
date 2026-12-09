@@ -63,3 +63,15 @@ exportacoes_municipio_consolidado,rank_fob_2026,inteiro anulável,posição,Rank
 exportacoes_municipio_consolidado,n_paises_2026,inteiro anulável,unidades,Nº de países de destino distintos em 2026,contagem distinta de pais em tbl_mun_pais
 exportacoes_municipio_consolidado,pais_principal_2026,texto,-,País de maior FOB em 2026 para o município (desempate: ordem alfabética),argmax por município
 exportacoes_municipio_consolidado,part_pais_principal_pct,decimal,%,Participação do país principal no FOB 2026 do município,100 * FOB do país / fob_2026
+municipios_pb_ibge,codigo_ibge,texto (7 dígitos),-,Código IBGE do município (6 dígitos + dígito verificador),dados/referencia/municipios_ibge_pb.csv
+municipios_pb_ibge,municipio_nome_ibge,texto,-,Nome oficial do município segundo o IBGE,dados/referencia/municipios_ibge_pb.csv
+municipios_pb_ibge,municipio_chave,texto,-,"Chave de relacionamento com as tabelas da E05 (mesma regra: nome sem acento e em minúsculas + '|' + UF, na grafia do Comex Stat)",dados/referencia/municipios_ibge_pb.csv
+municipios_pb_ibge,municipio_nome_comex,texto,-,Nome do município como aparece no Comex Stat; vazio = sem registro de exportação,exportacoes_municipio_consolidado.municipio_nome
+municipios_pb_ibge,nome_diverge_comex,lógico,-,True quando a grafia do Comex Stat difere do nome oficial do IBGE (além de acentos),comparação das chaves normalizadas dos dois nomes
+municipios_pb_ibge,exportador_2021_2025,lógico,-,True se o município tem algum registro de exportação em 2021-2025,fob_total_2021_2025 não vazio
+municipios_pb_ibge,exportador_2026,lógico,-,True se o município tem registro de exportação em 2026 (período possivelmente parcial),fob_2026 não vazio
+municipios_pb_ibge,fob_total_2021_2025,inteiro anulável,US$ FOB correntes,FOB acumulado 2021-2025; vazio = sem registro (não é zero),exportacoes_municipio_consolidado
+municipios_pb_ibge,anos_com_registro_2021_2025,inteiro anulável,anos,Nº de anos (2021-2025) com registro de exportação,exportacoes_municipio_consolidado
+municipios_pb_ibge,n_produtos_sh4_2021_2025,inteiro anulável,unidades,Nº de produtos SH4 distintos em 2021-2025,exportacoes_municipio_consolidado
+municipios_pb_ibge,fob_2026,inteiro anulável,US$ FOB correntes,FOB de 2026 (possivelmente parcial); vazio = sem registro,exportacoes_municipio_consolidado
+municipios_pb_ibge,n_paises_2026,inteiro anulável,unidades,Nº de países de destino em 2026,exportacoes_municipio_consolidado

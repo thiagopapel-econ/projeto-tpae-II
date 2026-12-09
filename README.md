@@ -48,7 +48,8 @@ O objetivo é subsidiar o **CORECON-PB** na escolha de municípios e setores pri
 | **Comex Stat (MDIC)** — *Exportação por município* | Valor FOB e peso líquido por município × SH4 (2021–2025) e município × país (2026) | Concluído — Extraído em 22/10/2026 e tratado (`E05`) |
 | **RAIS** *(via Base dos Dados)* | Estabelecimentos, vínculos formais e remuneração por porte e CNAE | Próxima etapa |
 | **Cadastro Aberto de CNPJ** *(Receita Federal)* | Universo de empresas por porte (ME/EPP) e setor comercializável | Próxima etapa |
-| **IBGE / CONCLA** | Código oficial de 7 dígitos dos municípios e tabela `NCM × CNAE 2.0` | Próxima etapa |
+| **IBGE** | Código oficial de 7 dígitos dos 223 municípios da PB | Concluído — Ligado às bases tratadas (`e08_chave_ibge.py`) |
+| **IBGE / CONCLA** | Tabela de correspondência `NCM × CNAE 2.0` | Próxima etapa |
 | **Documentos Institucionais** *(Sebrae, ApexBrasil, Siscomex, CNI)* | Etapas do processo exportador e frequência de barreiras documentadas | Próxima etapa |
 
 ---
@@ -60,8 +61,10 @@ projeto-tpae-II/
 ├── README.md
 ├── codigo/
 │   ├── E05_tratamento_dados.ipynb      # Limpeza, padronização e 57 testes de integridade (Entrega 5)
-│   └── e07_figuras.py                  # Cálculo de indicadores, figuras e Tabela 1 da Entrega 7
+│   ├── e07_figuras.py                  # Cálculo de indicadores, figuras e Tabela 1 da Entrega 7
+│   └── e08_chave_ibge.py               # Ligação da chave municipal ao código IBGE (13 testes)
 ├── dados/
+│   ├── referencia/                     # municipios_ibge_pb.csv: 223 municípios, código IBGE e chave
 │   ├── brutos/                         # Planilhas originais do Comex Stat (imutáveis)
 │   │   ├── H_EXPORTACAO_POR_MUNICIPIO_2021-01_2025-12_DT20261022.xlsx
 │   │   └── H_EXPORTACAO_POR_MUNICIPIO_2026-01_2026-12_DT20261022.xlsx
@@ -70,6 +73,7 @@ projeto-tpae-II/
 │       ├── exportacoes_municipio_pais_2026.csv
 │       ├── exportacoes_municipio_consolidado.csv
 │       ├── base_processada_exportacoes_PB.xlsx
+│       ├── municipios_pb_ibge.csv      # 223 municípios com código IBGE e presença exportadora
 │       └── dicionario_dados.csv        # Dicionário completo das variáveis
 ├── site/                               # Portal web (React + Vite + TS): painel e trilha para PMEs
 ├── docs/                               # Material de fundamentação (Incoterms, MRE, documentos básicos)
@@ -78,3 +82,45 @@ projeto-tpae-II/
     ├── E05_equipe03_qualidade_dados.pdf
     ├── E07_equipe03_preliminar.pdf
     └── figuras/                        # Figuras 1–5 e tabela1_descritivas.csv (geradas por e07_figuras.py)
+```
+
+---
+
+## Como Reproduzir
+
+1. **Tratamento (E05):** abra `codigo/E05_tratamento_dados.ipynb` no Google Colab e execute todas as células. O notebook lê as planilhas de `dados/brutos/`, grava as tabelas em `dados/tratados/` e roda os **57 testes de integridade**.
+2. **Indicadores e figuras (E07):**
+   ```bash
+   pip install pandas matplotlib
+   python codigo/e07_figuras.py dados/tratados relatorio/figuras
+   ```
+3. **Código IBGE (frente 1):**
+   ```bash
+   python codigo/e08_chave_ibge.py dados
+   ```
+   Valida a correspondência (13 testes) e grava `dados/tratados/municipios_pb_ibge.csv` sem alterar as tabelas da E05.
+4. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
+
+Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entrada. Ao ler os CSVs, use `dtype=str` para os códigos SH4, para preservar o zero à esquerda (ex.: `"0807"`).
+
+---
+
+## Situação e Próximos Passos
+
+- [x] Entrega 3 — Problema, pergunta e plano de pesquisa
+- [x] Entrega 5 — Tratamento e qualidade dos dados (57/57 testes aprovados)
+- [x] Entrega 7 — Versão preliminar do relatório
+- [x] Portal web publicado no GitHub Pages
+- [x] Ligação da chave municipal ao código IBGE (`e08_chave_ibge.py`; 48/48 exportadores ligados)
+- [ ] Reextração do Comex Stat com detalhamento mensal
+- [ ] RAIS e CNPJ: universo de PMEs, razão de presença exportadora e associação com emprego formal
+- [ ] Codificação documental das etapas e barreiras e roteiro de preparação para exportar
+- [ ] Relatório final
+
+---
+
+## Observações
+
+- Valores em **US$ FOB correntes** (nominais). O ano de 2026 é possivelmente parcial (extração em 22/10/2026) e não é comparado diretamente com anos completos.
+- O Comex Stat atribui a exportação ao **município de domicílio fiscal** da empresa, que pode diferir do local de produção.
+- O projeto usa apenas dados públicos e agregados, sem identificação de pessoas ou empresas (LGPD).
