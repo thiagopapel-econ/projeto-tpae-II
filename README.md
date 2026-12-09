@@ -46,6 +46,7 @@ projeto-tpae-II/
 │       ├── exportacoes_municipio_consolidado.csv
 │       ├── base_processada_exportacoes_PB.xlsx
 │       └── dicionario_dados.csv        # dicionário das variáveis
+├── site/                               # portal web (React + Vite): painel de dados e trilha para PMEs
 ├── docs/                               # material de fundamentação (Incoterms, MRE, documentos básicos)
 └── relatorio/
     ├── E03_equipe03_plano.pdf
@@ -59,6 +60,9 @@ pip install pandas matplotlib
 python codigo/e07_figuras.py dados/tratados relatorio/figuras
 O script lê apenas as tabelas tratadas e não altera nenhum arquivo de entrada.
 Ao ler os CSVs, use dtype=str para os códigos SH4, para preservar o zero à esquerda (ex.: "0807").
+
+Portal web
+O portal do projeto (painel interativo e Trilha de Preparação para Exportar) está em site/. Ele lê os CSVs de dados/tratados/ e recalcula os indicadores no navegador. Instruções em site/README.md.
 
 Situação e próximos passos
  Entrega 3 — Problema, pergunta e plano de pesquisa

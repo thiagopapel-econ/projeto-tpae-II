@@ -1,0 +1,34 @@
+{
+  "name": "onde-e-o-que-a-paraiba-exporta",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portal do projeto de extensão UFPB × CORECON-PB sobre as exportações da Paraíba (2021–2026)",
+  "scripts": {
+    "sync-dados": "node scripts/sync-dados.mjs",
+    "predev": "npm run sync-dados",
+    "prebuild": "npm run sync-dados",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "npm run sync-dados && vitest run"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
