@@ -5,7 +5,7 @@ import { Selo } from "./ui/Selos";
 
 function Kpi({ rotulo, valor, detalhe, destaque = false }: { rotulo: string; valor: string; detalhe: React.ReactNode; destaque?: boolean }) {
   return (
-    <div className={`rounded-2xl p-5 ring-1 ${destaque ? "bg-royal text-white ring-royal" : "bg-white ring-slate-200"}`}>
+    <div className={`rounded-2xl p-5 shadow-lg shadow-slate-900/10 ring-1 ${destaque ? "bg-royal text-white ring-royal" : "bg-white ring-slate-200"}`}>
       <p className={`text-sm font-medium ${destaque ? "text-blue-100" : "text-slate-600"}`}>{rotulo}</p>
       <p className={`mt-2 text-3xl font-bold tracking-tight tabular-nums ${destaque ? "text-white" : "text-marinho-950"}`}>{valor}</p>
       <p className={`mt-2 text-sm leading-snug ${destaque ? "text-blue-50" : "text-slate-600"}`}>{detalhe}</p>
@@ -19,7 +19,7 @@ export function Hero({ ind }: { ind: Indicadores }) {
       <div id="topo" className="relative overflow-hidden bg-marinho-950">
         <div aria-hidden="true" className="absolute inset-0 opacity-30"
           style={{ backgroundImage: "radial-gradient(60rem 30rem at 85% -10%, #2563EB 0%, transparent 60%), radial-gradient(40rem 20rem at 0% 110%, #1E3A8A 0%, transparent 60%)" }} />
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pb-32 lg:pt-28">
           <div className="flex flex-wrap gap-2">
             <Selo tom="escuro">UFPB · Ciências Econômicas</Selo>
             <Selo tom="escuro">CORECON-PB</Selo>
@@ -47,7 +47,7 @@ export function Hero({ ind }: { ind: Indicadores }) {
         </div>
       </div>
 
-      <section id="resumo" aria-labelledby="resumo-titulo" className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="resumo" aria-labelledby="resumo-titulo" className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 sm:px-6 lg:-mt-16 lg:px-8">
         <h2 id="resumo-titulo" className="sr-only">Resumo executivo</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi destaque rotulo="Exportado 2021–2025" valor={usd(ind.total2125)}
