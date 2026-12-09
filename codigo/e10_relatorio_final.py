@@ -229,11 +229,14 @@ p {{ text-align: justify; text-indent: 1.25cm; margin: 0 0 6pt; orphans: 3; wido
 h1 {{ font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 18pt 0 8pt; break-after: avoid; }}
 h2 {{ font-size: 12pt; font-weight: bold; margin: 14pt 0 6pt; break-after: avoid; }}
 .capa {{ height: 24.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }}
-.capa p {{ text-indent: 0; text-align: center; margin: 0; }}
+.capa p {{ text-indent: 0; text-align: center; margin: 0; hyphens: manual; }}
+.nw {{ white-space: nowrap; }}
+h1, h2, .legenda, td, th {{ hyphens: manual; }}
 .capa .titulo {{ font-weight: bold; font-size: 13pt; line-height: 1.4; }}
 .legenda {{ text-indent: 0; text-align: center; font-weight: bold; font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }}
 .fonte {{ text-indent: 0; font-size: 10pt; line-height: 1.2; margin: 3pt 0 12pt; text-align: left; }}
-figure {{ margin: 0; break-inside: avoid; }}
+figure, .bloco {{ margin: 0; break-inside: avoid; page-break-inside: avoid; }}
+.legenda + table, .legenda + img {{ break-before: avoid; }}
 figure img {{ display: block; width: 15.5cm; margin: 0 auto; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 10pt; line-height: 1.2; break-inside: avoid; }}
 th, td {{ padding: 3pt 4pt; vertical-align: top; text-align: left; }}
@@ -243,8 +246,9 @@ table.num td:nth-child(n+3) {{ text-align: right; white-space: nowrap; }}
 table.t2 td:nth-child(n+2) {{ text-align: right; }} table.t2 td:nth-child(4) {{ text-align: left; }}
 tr.total td {{ font-weight: bold; border-top: 0.6pt solid #000; }}
 .pergunta {{ font-weight: bold; }}
-ul.rec {{ margin: 0 0 6pt 1.25cm; padding-left: 0.5cm; text-align: justify; }}
-ul.rec li {{ margin-bottom: 4pt; }}
+ul.rec {{ list-style: none; margin: 0 0 6pt 1.25cm; padding-left: 0; text-align: justify; }}
+ul.rec li {{ position: relative; padding-left: 0.5cm; margin-bottom: 4pt; }}
+ul.rec li::before {{ content: '•'; position: absolute; left: 0; }}
 .ref {{ text-indent: 0; text-align: left; line-height: 1.15; margin-bottom: 10pt; overflow-wrap: anywhere; }}
 .quebra {{ break-before: page; }}
 .nota {{ font-size: 10pt; line-height: 1.2; text-indent: 0; }}
@@ -260,7 +264,7 @@ a {{ color: #000; text-decoration: none; }}
   <p>Matheus Guilherme da Silva Lima (matrícula: 20260092398)</p></div>
   <div><p>Equipe 03 — Projeto aplicado de extensão demandado pelo CORECON-PB</p>
   <p>Eixo do CORECON-PB: Eixo central 7 (Empreendedorismo e novas oportunidades de atuação de pequenos/médios negócios na Paraíba) e eixos complementares 6 e 8</p>
-  <p>Técnicas de Pesquisa e Análise Econômica II (PSAE00320) — Turma 01 — 2026.2 — Prof. Alessio Tony Cavalcanti de Almeida</p></div>
+  <p>Técnicas de Pesquisa e Análise Econômica II (PSAE00320)</p><p>Turma 01 – Período 2026.2</p><p>Prof. Alessio Tony Cavalcanti de Almeida</p></div>
   <div><p>João Pessoa, dezembro de 2026</p></div>
 </section>
 
@@ -398,10 +402,10 @@ da atuação de firmas de menor porte, sempre com a ressalva de que a base não 
 RAIS e CNPJ fica estruturada como agenda de continuidade para o CORECON-PB: a tabela dos {len(ibge)} municípios com código IBGE, já
 produzida, é a chave necessária para esse cruzamento.</p>
 <p>O Quadro 1 apresenta os indicadores efetivamente calculados na pesquisa.</p>
-<p class="legenda">Quadro 1 – Indicadores da pesquisa</p>
+<div class="bloco"><p class="legenda">Quadro 1 – Indicadores da pesquisa</p>
 <table><thead><tr><th style="width:22%">Indicador</th><th style="width:30%">Fórmula</th><th style="width:28%">Interpretação</th><th>Fonte</th></tr></thead>
 <tbody>{linhas_q}</tbody></table>
-<p class="fonte">Fonte: elaboração própria.</p>
+<p class="fonte">Fonte: elaboração própria.</p></div>
 <p>Quanto à ética e à LGPD, a pesquisa usa apenas dados públicos e agregados por município, produto e país, sem identificação de pessoas
 físicas. O Comex Stat não divulga dados por empresa, e os documentos institucionais analisados são públicos. Eventual cruzamento futuro
 com RAIS e CNPJ deverá usar apenas dados abertos e agregados (contagens por porte, setor e município), sem divulgar razão social, CPF de
@@ -430,11 +434,11 @@ quais o preço por quilo fica indefinido e é deixado vazio. Os preços implíci
 <p>A base documental reúne {NREG} registros codificados a partir de {NDOC} documentos, dos quais {NMEN} entram na frequência de barreiras.
 Três fontes ({lista(SEM.id_fonte)}: {lista(f"{r.instituicao}, <i>{html.escape(r.titulo)}</i>" for r in SEM.itertuples())}) não geraram
 ocorrências codificadas; foram utilizadas como base para as soluções associadas a cada barreira e para o roteiro prático de exportação.</p>
-<p class="legenda">Tabela 1 – Estatísticas descritivas das variáveis principais, Paraíba, 2021–2026</p>
+<div class="bloco"><p class="legenda">Tabela 1 – Estatísticas descritivas das variáveis principais, Paraíba, 2021–2026</p>
 <table class="num"><thead><tr><th>Tabela (grão)</th><th>Variável</th><th>n</th><th>Média</th><th>Mediana</th><th>Mínimo</th><th>Máximo</th></tr></thead>
 <tbody>{linhas_t1}</tbody></table>
 <p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026), tratados na Entrega 5.
-Nota: valores em US$ FOB correntes. O preço implícito exclui as observações com peso zero.</p>
+Nota: valores em US$ FOB correntes. O preço implícito exclui as observações com peso zero.</p></div>
 <p>A distância entre média e mediana em todas as variáveis de valor já antecipa o resultado central: poucas observações muito grandes
 convivem com muitas observações pequenas. A mediana do valor FOB por par município × produto × ano é de apenas US$
 {br(prod.valor_fob_usd.median() / 1e3)} mil, contra média de US$ {mi(prod.valor_fob_usd.mean())} milhão.</p>
@@ -521,13 +525,13 @@ logística, informacional e de capacitação; a regulatório-sanitária tem {br(
 logística e regulatório-sanitária aparecem em uma única fonte (Tabela 2 e Figura 6). As diferenças entre categorias são de um ou dois
 registros e não formam uma hierarquia robusta; o resultado mais consistente é que os entraves se distribuem pelas seis categorias, o que
 recomenda um roteiro de preparação abrangente, e não focado em um único obstáculo.</p>
-<p class="legenda">Tabela 2 – Frequência das barreiras documentadas por categoria</p>
+<div class="bloco"><p class="legenda">Tabela 2 – Frequência das barreiras documentadas por categoria</p>
 <table class="t2"><thead><tr><th>Categoria</th><th>Menções</th><th>Participação (÷ {NMEN})</th><th>Fontes distintas</th>
 <th>Frequência por fontes (÷ {NFON})</th><th>Menções por documento (÷ {NDOC})</th></tr></thead>
 <tbody>{linhas_t2}</tbody></table>
 <p class="fonte">Fonte: elaboração própria a partir de {NDOC} documentos do Sebrae, da ApexBrasil, do Portal Único Siscomex/Receita
 Federal e da CNI. Nota: excluídas as {NFORA} etapas operacionais dos manuais do Siscomex (SIS02). A última coluna é o indicador de
-frequência de barreiras do Quadro 1.</p>
+frequência de barreiras do Quadro 1.</p></div>
 <figure><p class="legenda">Figura 6 – As barreiras se distribuem pelas seis categorias; capacitação é citada pelo maior número de fontes</p>
 <img src="{fig_src('figura6_frequencia_barreiras.png')}" alt="Figura 6">
 <p class="fonte">Fonte: elaboração própria (dados/tratados/frequencia_barreiras.csv). n = {NMEN} registros de {NFON} fontes; {NDOC}
@@ -613,9 +617,9 @@ frequência de barreiras: <i>codigo/e09_frente3_barreiras.py</i> e <i>codigo/e09
 <p>A equipe utilizou o assistente Claude (Anthropic) para propor a estrutura do relatório, apoiar a redação das seções a partir das
 entregas anteriores, escrever os scripts que calculam os indicadores, compatibilizam a chave municipal ao código IBGE, padronizam a
 codificação documental e geram as figuras, o portal e esta versão consolidada. Os números do texto são calculados pelos scripts a partir
-das tabelas tratadas e conferidos automaticamente com os valores validados nas entregas anteriores; as referências devem ser checadas na
-fonte original. A responsabilidade pelo conteúdo é da equipe.</p>
+das tabelas tratadas e conferidos automaticamente com os valores validados nas entregas anteriores. A responsabilidade pelo conteúdo é da equipe.</p>
 </body></html>
 """
+DOC = DOC.replace("CORECON-PB", '<span class="nw">CORECON-PB</span>')  # evita quebra da sigla
 (OUT / "E10_equipe03_final.html").write_text(DOC, encoding="utf-8")
 print(f"ok: {len(CONFERE)} valores conferidos; HTML e Figura 6 gravados.")
