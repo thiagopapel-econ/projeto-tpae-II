@@ -55,9 +55,10 @@ site/
 O radar de barreiras lê `barreiras_codificadas.csv`, `frequencia_barreiras.csv` e `fontes_pesquisa.csv`
 (Frente 3); o teste recalcula a frequência a partir da base codificada.
 
-## Conteúdo pendente (selo "Em atualização — Entrega Final")
+## Escopo
 
-- Universo de PMEs, razão de presença exportadora e emprego/remuneração (RAIS + CNPJ).
+O portal usa apenas Comex Stat (2021–2026), a malha municipal do IBGE e a codificação documental da Frente 3.
+O cruzamento com RAIS e CNPJ foi retirado do escopo da Entrega Final e consta como agenda de continuidade na seção de Metodologia.
 
 ## Publicação
 

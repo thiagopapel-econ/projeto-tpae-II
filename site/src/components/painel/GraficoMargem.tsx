@@ -50,7 +50,7 @@ export function GraficoMargem({ ind }: { ind: Indicadores }) {
       tabela={<TabelaSimples cabecalho={["Anos com registro", "Municípios", "FOB 2021–2025", "Participação"]}
         linhas={m.grupos.map((g) => [g.grupo, String(g.n), usd(g.fob), pct(g.pct)])} />}
       nota={<>“Anos com registro” conta os anos com valor FOB positivo. A base não informa porte nem número de empresas:
-        a intermitência pode refletir uma única operação. A confirmação depende do cruzamento com RAIS e CNPJ.</>}
+        a intermitência pode refletir uma única operação. Confirmar o perfil das empresas exigiria dados por empresa (RAIS e CNPJ), fora do escopo desta pesquisa.</>}
       fonte={<>{FONTE_COMEX} n = {ind.nMunicipios} municípios.</>}>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-blue-50 p-4 ring-1 ring-blue-100">

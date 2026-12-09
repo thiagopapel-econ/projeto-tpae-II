@@ -2,7 +2,6 @@ import type { Indicadores } from "../lib/indicadores";
 import { DATA_EXTRACAO } from "../lib/indicadores";
 import { num, usdInteiro } from "../lib/formato";
 import { Secao } from "./ui/Secao";
-import { EmAtualizacao } from "./ui/Selos";
 
 const REPO = "https://github.com/thiagopapel-econ/projeto-tpae-II";
 
@@ -12,7 +11,7 @@ const PIPELINE = [
   { t: "57 testes", d: "Contagens, totais, chaves e consistência comparados às bases originais. O notebook interrompe a execução se algum falhar: 57/57 aprovados." },
   { t: "Indicadores (E07)", d: "e07_figuras.py lê apenas as tabelas tratadas e calcula participações, CR3, HHI, frequência de registro e diversificação." },
   { t: "Barreiras (Frente 3)", d: "e09_frente3_barreiras.py padroniza a codificação de 8 documentos (22 registros, 18 na contagem) e calcula a frequência por categoria (15 testes)." },
-  { t: "Código IBGE", d: "e08_chave_ibge.py liga a chave municipal aos 223 códigos IBGE da PB (13 testes) e gera municipios_pb_ibge.csv, base para RAIS e CNPJ." },
+  { t: "Código IBGE", d: "e08_chave_ibge.py liga a chave municipal aos 223 códigos IBGE da PB (13 testes) e gera municipios_pb_ibge.csv, com os 223 municípios e sua presença exportadora." },
   { t: "Este portal", d: "Recalcula os mesmos indicadores no navegador a partir dos CSVs de dados/tratados/, com teste automatizado de fidelidade ao relatório." },
 ];
 
@@ -91,12 +90,17 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
             {INDICADORES.map(([a, b, c]) => (
               <tr key={a}><td className="px-4 py-3 font-semibold text-white">{a}</td><td className="px-4 py-3 font-mono text-xs text-blue-200">{b}</td><td className="px-4 py-3 text-slate-300">{c}</td></tr>
             ))}
-            {["Universo de PMEs", "Razão de presença exportadora", "Emprego e remuneração"].map((a) => (
-              <tr key={a}><td className="px-4 py-3 font-semibold text-white">{a}</td><td className="px-4 py-3" colSpan={2}><EmAtualizacao /></td></tr>
-            ))}
           </tbody>
         </table>
       </div>
+      <p className="mt-4 max-w-4xl rounded-xl bg-white/5 p-4 text-sm leading-relaxed text-slate-300 ring-1 ring-white/10">
+        <strong className="text-white">Nota sobre o escopo.</strong> O quadro traz apenas os indicadores efetivamente calculados. O cruzamento
+        com a <strong className="text-white">RAIS</strong> e o <strong className="text-white">cadastro aberto de CNPJ</strong> (universo de PMEs
+        por município e setor, razão de presença exportadora, emprego e remuneração formais), previsto no plano como objetivo (ii), foi
+        retirado do escopo da Entrega Final por indisponibilidade de acesso aos dados abertos da Receita Federal e pelo prazo operacional
+        da equipe. Ele fica como agenda futura para o CORECON-PB; a tabela dos 223 municípios com código IBGE já está pronta para esse cruzamento.
+        A pesquisa foi concluída com o Comex Stat (2021–2026), a malha municipal do IBGE e a sistematização documental das barreiras.
+      </p>
 
       <div className="mt-14 grid gap-6 lg:grid-cols-2">
         <article className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
@@ -106,20 +110,19 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
             <li>Valores em US$ FOB <strong className="text-white">correntes</strong> (nominais), sem deflator nem ajuste cambial.</li>
             <li>2026 é <strong className="text-white">parcial</strong> (extração em {DATA_EXTRACAO}) e não é comparado diretamente a anos completos.</li>
             <li>A base de 2021–2025 é por produto e a de 2026 por país: não é possível dizer qual produto vai para qual destino.</li>
-            <li>Não há informação de porte, CNPJ ou número de empresas; vendas via tradings de outros estados ficam fora.</li>
+            <li>Não há informação de porte, CNPJ ou número de empresas; vendas via tradings de outros estados ficam fora. Sem o cruzamento com
+              RAIS e CNPJ (retirado do escopo), a pesquisa não mede quantas PMEs existem nem quantas delas exportam.</li>
+            <li>A frequência de barreiras é documental: 13 dos 18 registros vêm de uma única fonte nacional (CNI, 2025) e não representam as PMEs paraibanas.</li>
             <li>{num(52)} observações de 2021–2025 têm valor positivo e peso zero: o preço por kg fica indefinido.</li>
           </ul>
         </article>
         <article className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-lg font-semibold text-white">Próximos passos</h3>
-            <EmAtualizacao />
-          </div>
+          <h3 className="text-lg font-semibold text-white">Agenda de continuidade para o CORECON-PB</h3>
+          <p className="mt-1 text-xs text-slate-400">Fora do escopo desta pesquisa, que foi concluída com Comex Stat, IBGE e documentos institucionais.</p>
           <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
-            <li><strong className="text-white">RAIS e CNPJ:</strong> universo de PMEs em setores comercializáveis, razão de presença exportadora e associação com emprego formal (objetivo ii).</li>
-            <li><strong className="text-white">Codificação documental:</strong> <span className="text-emerald-300">concluída (Frente 3)</span> — 8 documentos, 18 registros na contagem. Pendente: conferir datas, paginação e atualizações normativas nas fontes.</li>
-            <li><strong className="text-white">Comex Stat mensal:</strong> reextrair as bases com detalhamento mensal para comparar 2026 com anos anteriores. <span className="text-emerald-300">(A ligação ao código IBGE já foi concluída.)</span></li>
-            <li><strong className="text-white">Validações:</strong> conferência com os painéis estaduais do MDIC e definição do critério de porte.</li>
+            <li><strong className="text-white">RAIS e CNPJ:</strong> estimar o universo de PMEs em setores comercializáveis, a razão de presença exportadora e a associação com emprego formal, quando os dados abertos da Receita Federal estiverem acessíveis. Exige definir o critério de porte (Sebrae ou porte declarado no CNPJ).</li>
+            <li><strong className="text-white">Comex Stat mensal:</strong> reextrair as bases com detalhamento mensal para comparar 2026 com anos anteriores.</li>
+            <li><strong className="text-white">Validações:</strong> conferência com os painéis estaduais do MDIC; revisão periódica das datas, páginas e normas das fontes da codificação de barreiras.</li>
           </ul>
         </article>
       </div>

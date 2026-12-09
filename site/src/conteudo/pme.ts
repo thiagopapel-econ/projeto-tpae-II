@@ -1,6 +1,6 @@
 // Conteúdo do Portal das PMEs. Baseado no relatório preliminar (E07, seção 2) e no
 // material de apoio em docs/ (Incoterms, MRE "Exportação Passo a Passo", documentos básicos).
-// A codificação documental final (frequência de barreiras por categoria) é parte da Entrega Final.
+// A frequência de barreiras por categoria vem da Frente 3 (dados/tratados/frequencia_barreiras.csv).
 
 export interface Etapa {
   id: string;

@@ -3,7 +3,7 @@
 [![Portal Web](https://img.shields.io/badge/Portal_Web-Acessar_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://thiagopapel-econ.github.io/projeto-tpae-II/)
 [![UFPB](https://img.shields.io/badge/UFPB-Ciências_Econômicas-0F172A?style=for-the-badge)](https://www.ufpb.br/)
 [![Demandante](https://img.shields.io/badge/Demandante-CORECON--PB-1E3A8A?style=for-the-badge)](https://coreconpb.org.br/)
-[![Status](https://img.shields.io/badge/Status-Entrega_7_(Preliminar)-059669?style=for-the-badge)](relatorio/E07_equipe03_preliminar.pdf)
+[![Status](https://img.shields.io/badge/Status-Pesquisa_concluída_(escopo_final)-059669?style=for-the-badge)](#situação-e-próximos-passos)
 
 > **Disciplina:** Técnicas de Pesquisa e Análise Econômica II (`PSAE00320`) · Turma 01 · 2026.2 · UFPB  
 > **Professor:** Alessio Tony Cavalcanti de Almeida  
@@ -23,7 +23,7 @@ O objetivo é subsidiar o **CORECON-PB** na escolha de municípios e setores pri
 
 ### Objetivos Específicos
 1. **Caracterizar** as exportações paraibanas por valor, produto, destino e município, medindo seu grau de concentração (`CR3` e `HHI`).
-2. **Estimar** o universo de PMEs em setores comercializáveis por município e setor (`RAIS` e `CNPJ`) e descrever sua associação com a presença exportadora.
+2. ~~**Estimar** o universo de PMEs em setores comercializáveis por município e setor (`RAIS` e `CNPJ`) e descrever sua associação com a presença exportadora.~~ *Retirado do escopo da Entrega Final (ver [Limitações e agenda de continuidade](#limitações-e-agenda-de-continuidade)).*
 3. **Sistematizar** as etapas do processo exportador e classificar barreiras e facilidades documentadas em categorias.
 
 ---
@@ -46,11 +46,10 @@ O objetivo é subsidiar o **CORECON-PB** na escolha de municípios e setores pri
 | Fonte | Uso na Pesquisa | Situação |
 | :--- | :--- | :--- |
 | **Comex Stat (MDIC)** — *Exportação por município* | Valor FOB e peso líquido por município × SH4 (2021–2025) e município × país (2026) | Concluído — Extraído em 22/10/2026 e tratado (`E05`) |
-| **RAIS** *(via Base dos Dados)* | Estabelecimentos, vínculos formais e remuneração por porte e CNAE | Próxima etapa |
-| **Cadastro Aberto de CNPJ** *(Receita Federal)* | Universo de empresas por porte (ME/EPP) e setor comercializável | Próxima etapa |
 | **IBGE** | Código oficial de 7 dígitos dos 223 municípios da PB | Concluído — Ligado às bases tratadas (`e08_chave_ibge.py`) |
-| **IBGE / CONCLA** | Tabela de correspondência `NCM × CNAE 2.0` | Próxima etapa |
 | **Documentos Institucionais** *(Sebrae, ApexBrasil, Siscomex, CNI)* | Etapas do processo exportador e frequência de barreiras documentadas | Concluído — 8 documentos codificados (`e09_frente3_barreiras.py`) |
+
+O projeto foi consolidado **exclusivamente** com essas três bases. RAIS, cadastro aberto de CNPJ e a correspondência `NCM × CNAE 2.0` (IBGE/CONCLA), previstos no plano, foram retirados do escopo — ver [Limitações e agenda de continuidade](#limitações-e-agenda-de-continuidade).
 
 ---
 
@@ -126,10 +125,23 @@ Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entr
 - [x] Entrega 7 — Versão preliminar do relatório
 - [x] Portal web publicado no GitHub Pages
 - [x] Ligação da chave municipal ao código IBGE (`e08_chave_ibge.py`; 48/48 exportadores ligados)
-- [ ] Reextração do Comex Stat com detalhamento mensal
-- [ ] RAIS e CNPJ: universo de PMEs, razão de presença exportadora e associação com emprego formal
 - [x] Codificação documental das etapas e barreiras e roteiro de preparação para exportar (Frente 3; 18 registros na frequência)
-- [ ] Relatório final
+- [x] Ajuste de escopo da Entrega Final: pesquisa consolidada com Comex Stat (2021–2026), IBGE e documentos institucionais
+- [ ] Relatório final (documento)
+
+---
+
+## Limitações e Agenda de Continuidade
+
+**Retirado do escopo da Entrega Final.** O cruzamento com os microdados da **RAIS** e do **cadastro aberto de CNPJ** (objetivo específico 2: universo de PMEs em setores comercializáveis, razão de presença exportadora e associação com emprego e remuneração formais) foi suprimido por indisponibilidade temporária de acesso aos arquivos públicos da Receita Federal e pelo prazo operacional da equipe. Por isso, a pesquisa **não mede quantas PMEs existem nem quantas delas exportam**: o Comex Stat não traz porte, CNPJ nem número de empresas.
+
+**Agenda de continuidade sugerida ao CORECON-PB:**
+- RAIS e CNPJ: estimar o universo de PMEs por município e setor e a razão de presença exportadora, definindo antes o critério de porte (Sebrae ou porte declarado no CNPJ). A tabela `dados/tratados/municipios_pb_ibge.csv` (223 municípios com código IBGE) já está pronta para esse cruzamento.
+- Correspondência `NCM × CNAE 2.0` (IBGE/CONCLA), necessária para ligar produtos exportados a setores de atividade.
+- Reextração do Comex Stat com detalhamento mensal, para comparar 2026 com anos anteriores.
+- Conferência dos totais com os painéis estaduais do MDIC e revisão periódica das datas, páginas e normas das fontes da Frente 3.
+
+**Outras limitações:** a frequência de barreiras é documental e concentrada (13 dos 18 registros vêm da pesquisa nacional da CNI, 2025), não representando as PMEs paraibanas; valores em US$ correntes; 2026 parcial; atribuição por domicílio fiscal (ver Observações).
 
 ---
 

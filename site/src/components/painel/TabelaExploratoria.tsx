@@ -55,7 +55,7 @@ const ABAS: { id: Aba; rotulo: string; descricao: string }[] = [
   { id: "produto", rotulo: "Município × SH4 × ano (2021–2025)", descricao: "Uma linha por município, produto SH4 e ano com registro." },
   { id: "pais", rotulo: "Município × país (2026)", descricao: "Uma linha por município e país de destino em 2026 (período parcial)." },
   { id: "consolidado", rotulo: "Consolidado por município", descricao: "Uma linha por município exportador. Vazio = sem registro (não é zero)." },
-  { id: "ibge", rotulo: "Todos os 223 municípios (IBGE)", descricao: "Uma linha por município paraibano, com código IBGE e presença exportadora — base para o cruzamento com RAIS e CNPJ." },
+  { id: "ibge", rotulo: "Todos os 223 municípios (IBGE)", descricao: "Uma linha por município paraibano, com código IBGE e presença exportadora — pronta para futuros cruzamentos com outras bases municipais." },
 ];
 
 const BUSCA: Record<Aba, string[]> = {
