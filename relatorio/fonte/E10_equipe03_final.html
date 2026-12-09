@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Onde e o que a Paraíba exporta? — Relatório final (Equipe 03)</title>
+<style>
+@page { size: A4; margin: 3cm 2cm 2cm 3cm; @top-right { content: counter(page); font: 10pt 'Liberation Serif', 'Times New Roman', serif; } }
+@page :first { @top-right { content: none; } }
+body { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000; }
+p { text-align: justify; text-indent: 1.25cm; margin: 0 0 6pt; orphans: 3; widows: 3; hyphens: auto; }
+h1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; margin: 18pt 0 8pt; break-after: avoid; }
+h2 { font-size: 12pt; font-weight: bold; margin: 14pt 0 6pt; break-after: avoid; }
+.capa { height: 24.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.capa p { text-indent: 0; text-align: center; margin: 0; }
+.capa .titulo { font-weight: bold; font-size: 13pt; line-height: 1.4; }
+.legenda { text-indent: 0; text-align: center; font-weight: bold; font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+.fonte { text-indent: 0; font-size: 10pt; line-height: 1.2; margin: 3pt 0 12pt; text-align: left; }
+figure { margin: 0; break-inside: avoid; }
+figure img { display: block; width: 15.5cm; margin: 0 auto; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; line-height: 1.2; break-inside: avoid; }
+th, td { padding: 3pt 4pt; vertical-align: top; text-align: left; }
+thead th { border-top: 1.2pt solid #000; border-bottom: 0.6pt solid #000; }
+tbody tr:last-child td { border-bottom: 1.2pt solid #000; }
+table.num td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+table.t2 td:nth-child(n+2) { text-align: right; } table.t2 td:nth-child(4) { text-align: left; }
+tr.total td { font-weight: bold; border-top: 0.6pt solid #000; }
+.pergunta { font-weight: bold; }
+ul.rec { margin: 0 0 6pt 1.25cm; padding-left: 0.5cm; text-align: justify; }
+ul.rec li { margin-bottom: 4pt; }
+.ref { text-indent: 0; text-align: left; line-height: 1.15; margin-bottom: 10pt; overflow-wrap: anywhere; }
+.quebra { break-before: page; }
+.nota { font-size: 10pt; line-height: 1.2; text-indent: 0; }
+a { color: #000; text-decoration: none; }
+</style></head><body>
+
+<section class="capa">
+  <div><p><b>UNIVERSIDADE FEDERAL DA PARAÍBA</b></p><p>Curso de Ciências Econômicas</p></div>
+  <div><p class="titulo">Onde e o que a Paraíba exporta? Concentração municipal, setorial e de destinos das exportações paraibanas
+  (2021–2026) como base para o apoio do CORECON-PB a pequenas e médias empresas</p>
+  <p style="margin-top:14pt">Relatório final</p></div>
+  <div><p>Thiago Fernandes Ferreira de Oliveira (matrícula: 20260020405)</p><p>Matheus Lima Fonseca (matrícula: 20260020601)</p>
+  <p>Matheus Guilherme da Silva Lima (matrícula: 20260092398)</p></div>
+  <div><p>Equipe 03 — Projeto aplicado de extensão demandado pelo CORECON-PB</p>
+  <p>Eixo do CORECON-PB: Eixo central 7 (Empreendedorismo e novas oportunidades de atuação de pequenos/médios negócios na Paraíba) e eixos complementares 6 e 8</p>
+  <p>Técnicas de Pesquisa e Análise Econômica II (PSAE00320) — Turma 01 — 2026.2 — Prof. Alessio Tony Cavalcanti de Almeida</p></div>
+  <div><p>João Pessoa, dezembro de 2026</p></div>
+</section>
+
+<h1>1 Introdução</h1>
+<p>A Paraíba ocupa posição marginal no comércio exterior brasileiro, embora não desprezível para sua própria economia. Segundo os
+registros municipais do Comex Stat, o estado exportou US$ 1,02 bilhão FOB entre 2021 e 2025. O valor anual oscilou entre
+US$ 141,4 milhões (2025) e US$ 265,7 milhões (2022). Essa receita
+se apoia em uma base estreita: poucos municípios, com destaque para Cabedelo, Campina Grande e Santa Rita, e poucos produtos, sobretudo
+derivados de petróleo, calçados de borracha ou plástico e açúcar. Os dados públicos permitem ver <i>onde</i> e <i>o que</i> se exporta,
+mas não dizem <i>quem</i> exporta por porte de empresa.</p>
+<p>O Conselho Regional de Economia da Paraíba (CORECON-PB) incluiu o apoio a pequenos e médios negócios entre suas frentes de atuação.
+O conselho precisa decidir em quais municípios e setores concentrar ações de capacitação e orientação para a exportação, e que conteúdo
+essas ações devem ter: etapas, obstáculos e instrumentos de apoio. A decisão está sujeita a uma restrição clara. Como entidade de
+fiscalização profissional sem orçamento finalístico de fomento, o conselho dispõe de recursos humanos e financeiros limitados. Cada
+oficina realizada em um polo ou setor é uma oficina que deixa de ocorrer em outro, e o custo de oportunidade de uma priorização mal
+informada é alto.</p>
+<p>Esse problema não se resolve sozinho, por três razões. A primeira é uma falha de informação. O conhecimento sobre quais produtos o
+estado consegue vender, para quais destinos e por meio de quais procedimentos é disperso e caro de reunir. Uma PME isolada não tem escala
+para produzi-lo, e quem o produz não consegue impedir que concorrentes o aproveitem; por isso ele tende a ser subofertado. A segunda é
+uma falha de coordenação. Os instrumentos existentes (Sebrae, ApexBrasil, Portal Único Siscomex, linhas de financiamento) estão
+fragmentados entre instituições, e nenhuma delas tem por atribuição traduzi-los para a realidade do pequeno empresário paraibano. A
+terceira é uma limitação de capacidade. Sem um diagnóstico sistematizado da atividade exportadora estadual, nem o conselho nem as
+instituições parceiras conseguem focalizar suas ações. O resultado é a pulverização de esforços ou a sua concentração nos agentes que já
+exportam.</p>
+<p>Diante disso, a pesquisa responde à seguinte pergunta: <span class="pergunta">como se distribui a atividade exportadora da Paraíba
+entre municípios, produtos e destinos no período de 2021 a 2026, e quais etapas e barreiras à exportação por pequenas e médias empresas
+são documentadas nas fontes oficiais e institucionais?</span></p>
+<p>O objetivo geral é descrever, com dados públicos e fontes documentais, a atividade exportadora da Paraíba e as condições de acesso das
+PMEs ao mercado externo, para subsidiar o CORECON-PB na escolha de prioridades e na elaboração de um roteiro de preparação para
+empresários. Os objetivos específicos são: (i) caracterizar as exportações paraibanas por valor, produto, destino e município, medindo seu
+grau de concentração e a regularidade da presença exportadora; e (ii) sistematizar as etapas do processo exportador e classificar as
+barreiras e facilidades documentadas em categorias. A abordagem é descritiva e exploratória e não tem pretensão de inferência causal. O
+objetivo de estimar o universo de PMEs a partir dos cadastros de CNPJ e da RAIS, previsto no plano de pesquisa, foi retirado do escopo
+desta entrega, pelas razões expostas na Seção 3.4.</p>
+<p>O texto está organizado em seis seções. Após esta introdução, a Seção 2 apresenta a lente econômica e os estudos que orientam a
+análise. A Seção 3 descreve a metodologia, o quadro de indicadores e o ajuste de escopo, e a Seção 4 apresenta as bases de dados e seu
+tratamento. A Seção 5 traz os resultados — a caracterização das exportações e a sistematização documental das barreiras —, e a Seção 6
+reúne as considerações finais e as recomendações ao CORECON-PB.</p>
+
+<h1>2 Fundamentação teórica</h1>
+<h2>2.1 A decisão de exportar como escolha sob custo fixo de entrada</h2>
+<p>A lente adotada parte de quem escolhe: o empresário que decide se dedica parte de sua capacidade ao mercado externo. Nos modelos de
+comércio com firmas heterogêneas (MELITZ, 2003), vender no exterior exige arcar com um custo fixo de entrada que não depende do volume
+vendido. Esse custo inclui a habilitação no Siscomex, a adequação a normas técnicas e sanitárias do destino, a busca de compradores, a
+contratação de despachante e logística e o aprendizado do câmbio. A firma só exporta quando o lucro esperado no exterior supera esse
+custo. Como o custo é fixo, ele pesa proporcionalmente mais sobre empresas menores e menos produtivas. O resultado é a autosseleção:
+apenas as firmas de maior escala ou produtividade cruzam o limiar, padrão documentado empiricamente por Bernard e Jensen (1999).</p>
+<p>O custo de oportunidade do empresário é o tempo gerencial e o capital de giro que deixam de ir para o mercado doméstico, onde a PME já
+conhece clientes, regras e riscos. Quem está na margem dessa escolha, portanto, não são as grandes exportadoras já estabelecidas. São as
+PMEs de setores comercializáveis que produzem bens com demanda externa, mas ficam logo abaixo do limiar de entrada. Para essas firmas,
+uma redução modesta do custo fixo pode alterar a decisão, sobretudo da parcela informacional desse custo: saber quais etapas cumprir,
+quais documentos reunir e quais apoios existem.</p>
+<p>Hausmann e Rodrik (2003) acrescentam que descobrir quais produtos um território consegue exportar com lucro gera conhecimento que
+transborda para outras firmas. Como o pioneiro arca com o custo e os seguidores aproveitam o resultado, esse conhecimento é subofertado
+pelo mercado. Esse argumento justifica a atuação de uma entidade como o CORECON-PB: o incentivo capaz de deslocar a escolha do empresário
+na margem é a redução do custo de informação e de coordenação, e não um subsídio direto. Nessa leitura, um roteiro sistematizado e ações
+de capacitação focalizadas funcionam como bem semipúblico. A mesma lente explica por que os dados devem mostrar alta concentração: se
+poucas firmas superam o custo fixo, e se o Comex Stat atribui o valor ao município de domicílio fiscal do exportador, a geografia das
+exportações tende a refletir a localização dessas poucas firmas e dos portos, mais do que a distribuição da produção.</p>
+<h2>2.2 Evidências empíricas no Brasil e no Nordeste</h2>
+<p>Cinco estudos orientam a escolha dos indicadores. Com microdados de firmas industriais brasileiras, os trabalhos reunidos por De Negri
+e Araújo (2006) mostram que as exportadoras são, em média, maiores e mais produtivas que as não exportadoras e pagam salários mais altos,
+resultado coerente com a hipótese de autosseleção. A série do Sebrae (2014) sobre as micro e pequenas empresas na exportação brasileira
+mostra, entre 1998 e 2013, uma assimetria persistente: essas empresas são parcela expressiva do número de exportadoras do país, mas
+respondem por fração muito pequena do valor exportado. O padrão fundamenta a separação, nos indicadores, entre margem extensiva (quantos
+exportam e com que regularidade) e margem intensiva (quanto exportam).</p>
+<p>No Nordeste, Cavalcante <i>et al.</i> (2012) aplicaram o índice Hirschman-Herfindahl (IHH) às exportações dos nove estados entre 1996 e
+2010. Encontraram tendência de desconcentração da pauta por produto e por destino na maioria dos estados, mas os cinco principais produtos
+de cada estado ainda apresentavam concentração moderada a alta por destino. O estudo é a referência metodológica direta para o HHI usado
+aqui. Para a Paraíba, Santos (2015), em TCC depositado no repositório da UFPB, aplicou questionários a 30 empresas exportadoras e descreve
+as exportações paraibanas de 2000 a 2013 como concentradas em poucos municípios e poucas empresas, com destaque para os setores têxtil,
+sucroalcooleiro, calçadista, sisaleiro e mineral. Por fim, a pesquisa da Confederação Nacional da Indústria com empresas exportadoras
+(CNI, 2025) avaliou dezenas de tipos de entraves. Os mais citados estão ligados a logística e infraestrutura e a juros elevados, seguidos
+da burocracia aduaneira. Esses achados fundamentam as categorias de barreiras usadas na sistematização documental: burocrático-documental,
+logística, financeira, informacional, regulatório-sanitária e de capacitação.</p>
+<h2>2.3 Expectativas para os indicadores</h2>
+<p>A partir da lente e dos estudos, duas expectativas orientam a leitura dos resultados, nenhuma com caráter causal. A primeira (X1,
+concentração) é que poucos municípios e poucos produtos respondam pela maior parte do valor exportado, com HHI acima de 1.500 pontos, e
+que o número de municípios exportadores seja pequeno diante dos 223 municípios do estado. A segunda (X2, margem extensiva frágil) é que
+existam municípios que exportam de forma intermitente, com um único produto e valores baixos. Esse perfil é compatível com empresas
+próximas ao limiar de entrada, embora a base não identifique o porte.</p>
+
+<h1>3 Metodologia</h1>
+<h2>3.1 Delineamento e unidades de análise</h2>
+<p>Trata-se de uma pesquisa aplicada, descritiva e de focalização, de natureza quantitativa e com um componente documental. Ela é
+quantitativa na caracterização das exportações e documental na sistematização das etapas e barreiras do processo exportador. A trilha de
+dados é exclusivamente secundária: as entrevistas previstas no plano inicial foram retiradas do escopo, e a pesquisa se apoia em
+registros administrativos públicos e em documentos institucionais.</p>
+<p>A unidade de análise varia conforme a tabela, e a distinção é deliberada. Na tabela de produtos, cada observação é um par município ×
+posição SH4 em um ano de 2021 a 2025 com registro de exportação. Na tabela de destinos, cada observação é um par município × país de
+destino em 2026. Na tabela consolidada, cada observação é um município paraibano que registrou exportação em algum ano do período; na
+tabela municipal do IBGE, cada observação é um dos 223 municípios do estado, exportador ou não. Na sistematização documental, a unidade
+de registro é uma barreira, necessidade de preparação ou etapa operacional descrita em uma fonte. As duas bases do Comex Stat não são
+cruzadas diretamente porque têm granularidades diferentes (produto e país); o cruzamento direto criaria combinações produto × país
+inexistentes e multiplicaria os valores. O recorte territorial é a Paraíba, com desagregação municipal. O recorte temporal vai de 2021 a
+2025, anos completos, e inclui 2026 como período parcial, pois a extração ocorreu em 22/10/2026. O plano previa a série a partir de 2015;
+o recorte foi reduzido para 2021–2025 para concentrar a análise no período pós-pandemia, mais próximo das condições que as PMEs enfrentam
+hoje, e para manter as extrações compatíveis com a capacidade de tratamento da equipe.</p>
+<h2>3.2 Tratamento reprodutível dos dados</h2>
+<p>O tratamento foi feito integralmente em código (Python 3, biblioteca pandas), sem edição manual das planilhas, e está registrado no
+notebook <i>E05_tratamento_dados.ipynb</i>. As etapas foram: (i) leitura de todas as colunas como texto, para evitar conversões
+silenciosas, como a perda do zero à esquerda em códigos SH4 como "0807"; (ii) separação do nome do município e da UF e criação de uma
+chave municipal padronizada (nome sem acento, em minúsculas, mais UF); (iii) conversão do formato largo (anos em colunas) para o formato
+longo, omitindo as células sem registro (valor e peso iguais a zero), que no Comex Stat indicam ausência de operação e não exportação
+nula; (iv) cálculo de preços implícitos e participações; e (v) agregação de cada base ao nível do município antes da junção, com
+verificação de chave única. Os arquivos originais foram preservados com verificação de integridade (hash SHA-256), e 57 testes
+automatizados conferiram contagens, totais, chaves e consistência, todos aprovados. Os indicadores da Seção 5 são calculados por scripts
+que leem apenas as tabelas tratadas (<i>e07_figuras.py</i>, <i>e09_frente3_barreiras.py</i> e <i>e10_relatorio_final.py</i>, que
+gera este relatório e confere seus números com os valores validados).</p>
+<p>A chave municipal foi compatibilizada à malha oficial dos 223 municípios paraibanos do IBGE pelo script
+<i>e08_chave_ibge.py</i>, que gera a tabela <i>dados/<wbr>tratados/<wbr>municipios_pb_ibge.csv</i> com o código de sete dígitos de cada município
+e sua presença exportadora. Treze testes conferem a unicidade e o dígito verificador dos códigos, a ligação de todas as chaves das três
+bases do Comex Stat (48 de 48 municípios exportadores) e a preservação dos totais FOB. Dois municípios aparecem no Comex
+Stat com grafia diferente da oficial e foram ligados pela chave: <i>São Sebastião da Lagoa de Roça</i> (São Sebastião de Lagoa de Roça, código 2515104) e <i>Seridó</i> (São Vicente do Seridó, código 2515401).</p>
+<h2>3.3 Sistematização documental das barreiras</h2>
+<p>A sistematização documental analisou 8 materiais institucionais: dois do Sebrae, dois da ApexBrasil, dois do Siscomex/Receita
+Federal e dois da CNI. Cada registro recebeu um identificador único e uma das seis categorias do projeto, com trecho de evidência,
+localização no documento e solução ou ferramenta associada. Para evitar transformar uma exigência legal em obstáculo empírico, os
+registros foram classificados em quatro tipos de evidência: barreira relatada por empresas exportadoras; problema institucional
+documentado; necessidade de preparação indicada pelo Sebrae ou pela ApexBrasil; e etapa ou exigência operacional descrita nos manuais do
+Siscomex. Entram na frequência os três primeiros tipos (18 registros); ficam de fora apenas as 4 etapas operacionais dos manuais,
+que descrevem obrigações da operação e não dificuldades relatadas. Uma coluna de inclusão na base codificada torna essa filtragem
+auditável, e 15 testes automatizados conferem a contagem.</p>
+<p>Para cada categoria são calculadas três medidas: a frequência de barreiras definida no Quadro 1 (menções ÷ 8 documentos
+analisados); a participação no total de menções (÷ 18); e a frequência por fontes distintas (número de documentos que citam a
+categoria ÷ 4 fontes com registro na contagem), que corrige o efeito de uma única fonte com muitos registros. Todas são frequências
+de registros documentais desta amostra, não estimativas da incidência de barreiras entre as PMEs da Paraíba.</p>
+<h2>3.4 Nota de ajuste de escopo</h2>
+<p>O plano de pesquisa previa cruzar a presença exportadora municipal com os microdados da Relação Anual de Informações Sociais (RAIS) e
+do Cadastro Aberto de CNPJ da Receita Federal, para estimar o universo de PMEs em setores comercializáveis, a razão de presença
+exportadora e a associação com emprego e remuneração formais. Esse cruzamento direto foi suprimido desta entrega em razão da
+indisponibilidade temporária de acesso aos arquivos públicos da Receita Federal e das restrições de prazo operacional da equipe. Em seu
+lugar, a intermitência exportadora municipal — municípios com registros esporádicos e baixo valor FOB — é usada como indicador indireto
+da atuação de firmas de menor porte, sempre com a ressalva de que a base não identifica porte nem número de empresas. A integração com
+RAIS e CNPJ fica estruturada como agenda de continuidade para o CORECON-PB: a tabela dos 223 municípios com código IBGE, já
+produzida, é a chave necessária para esse cruzamento.</p>
+<p>O Quadro 1 apresenta os indicadores efetivamente calculados na pesquisa.</p>
+<p class="legenda">Quadro 1 – Indicadores da pesquisa</p>
+<table><thead><tr><th style="width:22%">Indicador</th><th style="width:30%">Fórmula</th><th style="width:28%">Interpretação</th><th>Fonte</th></tr></thead>
+<tbody><tr><td>Valor exportado anual</td><td>FOB<sub>t</sub> = Σ FOB do município <i>m</i>, produto <i>p</i>, no ano <i>t</i></td><td>Escala da atividade exportadora; US$ correntes (nominais)</td><td>Comex Stat, 2021–2025</td></tr><tr><td>Participação do município (ou produto, ou destino)</td><td>s<sub>i</sub> = 100 × FOB<sub>i</sub> ÷ FOB<sub>PB</sub></td><td>Peso de cada unidade no total estadual</td><td>Comex Stat</td></tr><tr><td>Razão de concentração CR3</td><td>Soma das três maiores participações s<sub>i</sub></td><td>Quanto mais perto de 100%, mais concentrado</td><td>Comex Stat</td></tr><tr><td>Índice Hirschman-Herfindahl (HHI)</td><td>HHI = Σ s<sub>i</sub>², de 0 a 10.000</td><td>&lt; 1.500 baixa; 1.500–2.500 moderada; &gt; 2.500 alta concentração</td><td>Comex Stat; faixas de U.S. DOJ e FTC (2010)</td></tr><tr><td>Frequência de registro</td><td>Nº de anos de 2021 a 2025 com FOB &gt; 0 no município</td><td>5 = exportação regular; 1–4 = intermitente (margem extensiva)</td><td>Comex Stat</td></tr><tr><td>Diversificação</td><td>Nº de SH4 distintos (2021–2025) e de países de destino (2026) por município</td><td>Maior = pauta menos dependente de um produto ou mercado</td><td>Comex Stat</td></tr><tr><td>Preço médio implícito</td><td>FOB ÷ kg líquido, se kg &gt; 0</td><td>US$/kg; comparável apenas dentro do mesmo SH4</td><td>Comex Stat</td></tr><tr><td>Frequência de barreiras</td><td>Menções da categoria ÷ nº de documentos analisados (8); complementada pela participação nas menções (÷ 18) e pela frequência por fontes distintas (÷ 4)</td><td>Barreiras mais documentadas → conteúdo prioritário do roteiro e das oficinas</td><td>Sebrae, ApexBrasil, Portal Único Siscomex, CNI</td></tr></tbody></table>
+<p class="fonte">Fonte: elaboração própria.</p>
+<p>Quanto à ética e à LGPD, a pesquisa usa apenas dados públicos e agregados por município, produto e país, sem identificação de pessoas
+físicas. O Comex Stat não divulga dados por empresa, e os documentos institucionais analisados são públicos. Eventual cruzamento futuro
+com RAIS e CNPJ deverá usar apenas dados abertos e agregados (contagens por porte, setor e município), sem divulgar razão social, CPF de
+sócios ou informação que permita identificar uma empresa ou um trabalhador.</p>
+
+<h1>4 Dados</h1>
+<p>Os dados quantitativos vêm do Comex Stat, sistema oficial de estatísticas de comércio exterior do Ministério do Desenvolvimento,
+Indústria, Comércio e Serviços (MDIC), na consulta "Exportação por município". Foram extraídas duas planilhas em 22/10/2026: a base 1
+(2021–2025, por município e posição SH4) e a base 2 (2026, por município e país de destino). Em ambas, as medidas são o valor FOB em
+dólares correntes e o peso líquido em quilogramas, com filtro para a UF da Paraíba. As planilhas não trazem código IBGE do município nem
+informação sobre a empresa exportadora; o código foi incorporado a partir da tabela oficial do IBGE (Seção 3.2).</p>
+<p>Quanto à cobertura, a base inclui todo município paraibano em que alguma empresa exportadora tem domicílio fiscal; esse é o critério
+do Comex Stat, que pode diferir do local onde o bem foi produzido. Isso explica, por exemplo, o peso de Cabedelo, município portuário.
+Ficam fora da base os municípios sem nenhum registro, as empresas que vendem ao exterior por meio de <i>tradings</i> sediadas em outros
+estados, as exportações de serviços e qualquer informação sobre porte, CNPJ ou número de empresas. Entre 2021 e 2025, 48 dos
+223 municípios da Paraíba (21,5%) registraram exportação. Em 2026, até a data de extração, foram
+25 (11,2%), todos também presentes na base 1.</p>
+<p>O tratamento não descartou nenhum valor de exportação. A base 1 tinha 436 linhas município × produto em formato largo, ou seja, 2.180
+células município × produto × ano. Dessas, 1.351 não tinham registro (FOB e peso iguais a zero) e foram omitidas na passagem ao formato
+longo, o que resultou em 829 observações; uma linha não tinha registro em nenhum ano (João Pessoa, SH4 4822). A base 2
+manteve suas 154 observações. Não houve valores ausentes nem linhas duplicadas, e os totais após o tratamento são idênticos aos
+originais: US$ 1.021.021.321 em 2021–2025 e US$ 88.177.849 em 2026. Há 52
+observações da base 1 e 3 da base 2 com valor positivo e peso zero, nas
+quais o preço por quilo fica indefinido e é deixado vazio. Os preços implícitos extremos foram mantidos e são lidos com cautela. O ano de
+2026 é parcial e não é comparado diretamente com anos completos. A Tabela 1 resume as variáveis principais.</p>
+<p>A base documental reúne 22 registros codificados a partir de 8 documentos, dos quais 18 entram na frequência de barreiras.
+Três fontes (SEB02, APX02 e SIS01: Sebrae, <i>Exportar: sua empresa também pode</i>, ApexBrasil, <i>Programa de Aceleração para Exportação</i> e Siscomex / Receita Federal, <i>Manual de Habilitação no Siscomex</i>) não geraram
+ocorrências codificadas; foram utilizadas como base para as soluções associadas a cada barreira e para o roteiro prático de exportação.</p>
+<p class="legenda">Tabela 1 – Estatísticas descritivas das variáveis principais, Paraíba, 2021–2026</p>
+<table class="num"><thead><tr><th>Tabela (grão)</th><th>Variável</th><th>n</th><th>Média</th><th>Mediana</th><th>Mínimo</th><th>Máximo</th></tr></thead>
+<tbody><tr><td>Município × SH4 × ano, 2021–2025</td><td>Valor FOB (US$)</td><td>829</td><td>1.231.630</td><td>6.608</td><td>0</td><td>141.728.883</td></tr><tr><td>Município × SH4 × ano, 2021–2025</td><td>Peso líquido (kg)</td><td>829</td><td>2.298.779</td><td>400</td><td>0</td><td>387.768.832</td></tr><tr><td>Município × SH4 × ano, 2021–2025</td><td>Preço implícito (US$/kg)</td><td>777</td><td>115,59</td><td>6,80</td><td>0,00</td><td>10.593,00</td></tr><tr><td>Município × país, 2026 (parcial)</td><td>Valor FOB (US$)</td><td>154</td><td>572.583</td><td>58.796</td><td>2</td><td>13.403.299</td></tr><tr><td>Município × país, 2026 (parcial)</td><td>Peso líquido (kg)</td><td>154</td><td>295.502</td><td>12.610</td><td>0</td><td>5.000.000</td></tr><tr><td>Município, 2021–2025</td><td>FOB acumulado (US$)</td><td>48</td><td>21.271.278</td><td>539.302</td><td>234</td><td>335.619.349</td></tr><tr><td>Município, 2021–2025</td><td>Nº de produtos SH4</td><td>48</td><td>9,1</td><td>2,0</td><td>1</td><td>106</td></tr><tr><td>Município, 2026 (parcial)</td><td>Nº de países de destino</td><td>25</td><td>6,2</td><td>4,0</td><td>1</td><td>44</td></tr></tbody></table>
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026), tratados na Entrega 5.
+Nota: valores em US$ FOB correntes. O preço implícito exclui as observações com peso zero.</p>
+<p>A distância entre média e mediana em todas as variáveis de valor já antecipa o resultado central: poucas observações muito grandes
+convivem com muitas observações pequenas. A mediana do valor FOB por par município × produto × ano é de apenas US$
+6,6 mil, contra média de US$ 1,2 milhão.</p>
+
+<h1>5 Resultados</h1>
+<h2>5.1 Três municípios concentram três quartos do valor exportado</h2>
+<p>As exportações paraibanas estão fortemente concentradas no território. Entre 2021 e 2025, Cabedelo (32,9%), Campina
+Grande (29,1%) e Santa Rita (13,5%) responderam juntos por 75,5% do valor FOB acumulado.
+Os 41 municípios exportadores fora dos sete maiores somaram 8,1% (Figura 1). O HHI municipal do período é de
+2.215 pontos, na faixa de concentração moderada, próximo do limiar de alta concentração (2.500). Para o CORECON-PB, isso significa
+que um diagnóstico focado nos grandes polos descreveria a maior parte do valor, mas não o público de PMEs; os 41 municípios
+menores são onde está a margem da decisão. O limite é que a atribuição segue o domicílio fiscal do exportador: o peso de Cabedelo reflete
+a função portuária e o registro de grandes empresas, não necessariamente a produção local.</p>
+<figure><p class="legenda">Figura 1 – Três municípios concentram 75,5% do valor exportado pela Paraíba (2021–2025)</p>
+<img src="../figuras/figura1_concentracao_municipios.png" alt="Figura 1">
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026). Período: 2021–2025, valores FOB
+acumulados em US$ correntes. n = 48 municípios; 829 observações município × produto × ano.</p></figure>
+<h2>5.2 Coque de petróleo, calçados e açúcar somam 77% da pauta</h2>
+<p>A pauta também é concentrada por produto. Dos 258 produtos SH4 com registro entre 2021 e 2025, três respondem por
+76,9% do valor<sup>1</sup>: coque de petróleo (32,1%), calçados de borracha ou plástico (26,7%) e açúcar
+de cana (18,0%), como mostra a Figura 2. O HHI por produto é de 2.114 pontos. Cada um desses produtos tem uma
+geografia própria: o coque é registrado inteiramente em Cabedelo, Campina Grande concentra 97,4% dos calçados e o
+açúcar se divide entre Santa Rita e Mamanguape. Mesmo excluindo o coque, a concentração persiste e aumenta: o HHI por produto sobe para
+2.347, com calçados (39,4%) e açúcar (26,6%) na liderança. Para o CORECON-PB, a sobreposição
+produto–município sugere tratar os polos calçadista (Campina Grande) e sucroalcooleiro (Mata Paraibana) como casos específicos, e buscar
+a margem de PMEs nos produtos menores, como rochas ornamentais, frutas, álcool e cachaça. O dado não informa quantas empresas há por trás
+de cada produto, de modo que alta participação não equivale a muitas empresas.</p>
+<p class="nota"><sup>1</sup> Valor calculado sobre as participações exatas (76,87%). A versão preliminar (E07) informava 76,8%,
+que corresponde à soma das parcelas já arredondadas (32,1 + 26,7 + 18,0).</p>
+<figure><p class="legenda">Figura 2 – Coque de petróleo, calçados e açúcar somam 76,9% do valor exportado (2021–2025)</p>
+<img src="../figuras/figura2_concentracao_produtos.png" alt="Figura 2">
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026). Período: 2021–2025, US$ FOB correntes.
+n = 258 posições SH4 com registro; 829 observações.</p></figure>
+<h2>5.3 A oscilação do total vem do coque; o núcleo produtivo local é estável</h2>
+<p>A queda das exportações paraibanas desde 2022 é, em grande parte, a trajetória de um único produto. O total passou de US$
+265,7 milhões em 2022 para US$ 141,4 milhões em 2025 (-46,8%, em valores nominais). No
+mesmo intervalo, o coque de petróleo caiu de US$ 141,7 milhões para US$ 5,7 milhões. Sem ele — o que
+o portal do projeto chama de núcleo produtivo local, recorte setorial que isola o registro portuário de Cabedelo —, as exportações
+ficaram entre US$ 123,0 e US$ 179,6 milhões por ano e terminaram 2025 (US$
+135,7 milhões) 10,3% acima de 2021 (Figura 3). Para o CORECON-PB, o total estadual é um indicador enganoso da
+atividade das empresas locais: o acompanhamento deve separar o coque, cuja dinâmica depende de poucas operações portuárias, do restante da
+pauta. A comparação é nominal (sem deflator nem ajuste cambial) e não identifica o motivo da queda do coque.</p>
+<figure><p class="legenda">Figura 3 – Sem o coque de petróleo, as exportações paraibanas ficam estáveis entre US$ 123 e 180 milhões por ano</p>
+<img src="../figuras/figura3_trajetoria_anual.png" alt="Figura 3">
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026). Período: 2021–2025, US$ milhões FOB
+correntes. n = 829 observações município × produto × ano.</p></figure>
+<h2>5.4 Mais da metade dos municípios exportadores aparece de forma intermitente</h2>
+<p>A margem extensiva das exportações paraibanas é ampla em número, mas frágil em valor. Dos 48 municípios com algum registro entre
+2021 e 2025, apenas 20 exportaram em todos os cinco anos. Outros 28 (58%) exportaram em
+quatro anos ou menos, sendo 22 em apenas um ou dois anos, e somaram só 3,7% do valor do período (Figura 4).
+18 municípios exportaram um único produto SH4, e 34 tiveram média inferior a US$ 1 milhão por ano com registro. Esse
+perfil é coerente com a expectativa X2 e com a lente do custo fixo de entrada. Há municípios que conseguem uma operação pontual, em geral
+de rochas ornamentais, minerais, cachaça, frutas ou pedras preciosas, mas não a sustentam. Desses 28 municípios intermitentes,
+22 não têm registro em 2026 até a data de extração. Para o CORECON-PB, esse grupo é o candidato natural a ações de manutenção
+no mercado externo, além das de primeira entrada. Na ausência do cruzamento com RAIS e CNPJ (Seção 3.4), a intermitência é o indicador
+indireto disponível da atuação de firmas de menor porte; a base, porém, não informa o porte nem o número de empresas, e a intermitência
+pode refletir uma única operação.</p>
+<figure><p class="legenda">Figura 4 – 28 dos 48 municípios exportadores exportam de forma intermitente e somam apenas 3,7% do valor (2021–2025)</p>
+<img src="../figuras/figura4_margem_extensiva.png" alt="Figura 4">
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026). Período: 2021–2025. n = 48
+municípios. Nota: "anos com registro" conta os anos com valor FOB positivo.</p></figure>
+<h2>5.5 Os destinos são mais diversificados do que produtos e municípios</h2>
+<p>Ao contrário de produtos e municípios, os mercados de destino são relativamente diversificados. Em 2026, até 22/10, a Paraíba exportou
+US$ 88,2 milhões para 64 países. Os cinco principais destinos (Espanha, 16,3%; Estados Unidos, 12,3%; Filipinas, 9,0%; China, 8,7%; Argentina, 8,1%)
+somaram 54,4%, e o HHI de destinos foi de 743 pontos, na faixa de baixa concentração (Figura 5). A diversificação,
+contudo, vem quase toda de um município: Campina Grande respondeu por 58,9% do valor de 2026 e vendeu para
+44 países. Já a mediana dos municípios exportadores foi de 4 destinos, e 8 dos 25
+municípios exportaram para um único país. A América do Sul recebeu 17,6% do valor, o que indica mercados próximos já acessados
+por empresas paraibanas, um dado útil para a escolha de destinos em ações de primeira exportação. O período é parcial, os meses cobertos
+não são informados nas planilhas e a base não liga produto a destino; por isso, não é possível dizer qual produto vai para qual país nem
+comparar 2026 com anos anteriores.</p>
+<figure><p class="legenda">Figura 5 – Em 2026, nenhum destino passa de 17% do valor e o HHI de destinos é de apenas 743 pontos</p>
+<img src="../figuras/figura5_destinos_2026.png" alt="Figura 5">
+<p class="fonte">Fonte: elaboração própria com dados do Comex Stat/MDIC (extração em 22/10/2026). Período: 2026, possivelmente parcial.
+n = 154 observações município × país; 64 países; 25 municípios.</p></figure>
+<h2>5.6 Barreiras documentadas: financeira lidera, capacitação é a mais disseminada entre as fontes</h2>
+<p>A sistematização documental resultou em 22 registros, dos quais 18 entram na frequência de barreiras e 4 correspondem a
+etapas operacionais do Siscomex, usadas apenas para o roteiro. Na participação no total de menções, a categoria financeira lidera, com
+22,2% (4 de 18 menções). Em seguida aparecem, empatadas com
+16,7% cada (3 menções), as categorias burocrático-documental,
+logística, informacional e de capacitação; a regulatório-sanitária tem 11,1%
+(2 menções). A contagem por fontes distintas muda a leitura: capacitação é citada por
+3 das 4 fontes com registro (75%), enquanto
+logística e regulatório-sanitária aparecem em uma única fonte (Tabela 2 e Figura 6). As diferenças entre categorias são de um ou dois
+registros e não formam uma hierarquia robusta; o resultado mais consistente é que os entraves se distribuem pelas seis categorias, o que
+recomenda um roteiro de preparação abrangente, e não focado em um único obstáculo.</p>
+<p class="legenda">Tabela 2 – Frequência das barreiras documentadas por categoria</p>
+<table class="t2"><thead><tr><th>Categoria</th><th>Menções</th><th>Participação (÷ 18)</th><th>Fontes distintas</th>
+<th>Frequência por fontes (÷ 4)</th><th>Menções por documento (÷ 8)</th></tr></thead>
+<tbody><tr><td>Burocrático-documental</td><td>3</td><td>16,7%</td><td>2 (CNI01, CNI02)</td><td>50,0%</td><td>0,375</td></tr><tr><td>Logística</td><td>3</td><td>16,7%</td><td>1 (CNI01)</td><td>25,0%</td><td>0,375</td></tr><tr><td>Financeira</td><td>4</td><td>22,2%</td><td>2 (APX01, CNI01)</td><td>50,0%</td><td>0,500</td></tr><tr><td>Informacional</td><td>3</td><td>16,7%</td><td>2 (CNI01, SEB01)</td><td>50,0%</td><td>0,375</td></tr><tr><td>Regulatório-sanitária</td><td>2</td><td>11,1%</td><td>1 (CNI01)</td><td>25,0%</td><td>0,250</td></tr><tr><td>Capacitação</td><td>3</td><td>16,7%</td><td>3 (APX01, CNI01, SEB01)</td><td>75,0%</td><td>0,375</td></tr><tr class='total'><td>Total</td><td>18</td><td>100,0%</td><td>4</td><td>–</td><td>2,250</td></tr></tbody></table>
+<p class="fonte">Fonte: elaboração própria a partir de 8 documentos do Sebrae, da ApexBrasil, do Portal Único Siscomex/Receita
+Federal e da CNI. Nota: excluídas as 4 etapas operacionais dos manuais do Siscomex (SIS02). A última coluna é o indicador de
+frequência de barreiras do Quadro 1.</p>
+<figure><p class="legenda">Figura 6 – As barreiras se distribuem pelas seis categorias; capacitação é citada pelo maior número de fontes</p>
+<img src="../figuras/figura6_frequencia_barreiras.png" alt="Figura 6">
+<p class="fonte">Fonte: elaboração própria (dados/tratados/frequencia_barreiras.csv). n = 18 registros de 4 fontes; 8
+documentos analisados.</p></figure>
+<p>Na pesquisa da CNI, os entraves logísticos têm os maiores percentuais individuais: custo do transporte internacional
+(58,2%), ineficiência dos portos (48,5%)
+e limitações de rotas ou indisponibilidade de contêineres (47,7%). No campo
+financeiro aparecem a volatilidade cambial (41,8%), os juros elevados
+(38,8%) e a baixa disponibilidade de capital
+(16,3%). O excesso e a complexidade dos documentos foram críticos
+para 27,3% das empresas, a dificuldade de analisar e prospectar mercados para
+17,1% e a falta de qualificação para conduzir processos de exportação
+para 8,9%.</p>
+<p>Três ressalvas condicionam essa leitura. Primeiro, a amostra é concentrada: 13 dos 18 registros que entram na frequência
+(72,2%) vêm de uma única fonte, a pesquisa nacional da CNI (2025), e logística e regulatório-sanitária são
+documentadas apenas por ela — por isso a frequência por fontes distintas é apresentada ao lado da participação nas menções. Segundo, os
+percentuais da CNI têm bases diferentes e não devem ser comparados entre si: a maioria se refere ao total de empresas pesquisadas, mas
+normas técnicas (37,0%) e medidas sanitárias ou fitossanitárias
+(25,2%) se referem apenas às empresas que enfrentaram barreiras nos
+mercados de destino, e a dificuldade de acesso à informação sobre financiamento
+(26,0%) às que não utilizaram instrumentos de financiamento.
+Esses percentuais são nacionais, de empresas exportadoras de todos os portes, e não representam as PMEs paraibanas. Terceiro, as fontes
+SEB02, APX02 e SIS01 não geraram ocorrências codificadas, mas foram utilizadas como base para as soluções indicadas em cada registro e
+para o roteiro prático de exportação.</p>
+<h2>5.7 Roteiro prático de exportação e portal do projeto</h2>
+<p>Os resultados documentais foram traduzidos em um roteiro prático de exportação em dez passos para pequenas e médias empresas: avaliar a
+prontidão da empresa; classificar o produto pela NCM; pesquisar o mercado de destino; verificar exigências técnicas e sanitárias; preparar
+preço, condições de venda e financiamento; habilitar a empresa no Siscomex; negociar a venda e organizar a logística; preparar os
+documentos comerciais e fiscais; registrar a Declaração Única de Exportação e cumprir o despacho; e embarcar, enviar os documentos e
+receber o pagamento. Cada barreira codificada está associada a uma solução ou instrumento de apoio (PEIEX/ApexBrasil, capacitações do
+Sebrae, Portal Único Siscomex, órgãos anuentes e linhas oficiais de financiamento).</p>
+<p>Como entrega aplicada, o projeto publicou o portal <i>Onde e o que a Paraíba exporta?</i>, disponível em https://thiagopapel-econ.github.io/projeto-tpae-II/. O portal reúne o
+painel interativo com os indicadores desta seção — recalculados no navegador a partir das tabelas tratadas, com filtro que alterna entre o
+total estadual e o núcleo produtivo local sem o coque —, uma tabela pesquisável das bases por município, código SH4, país ou código IBGE,
+e a Trilha de Preparação para Exportar, com o checklist de etapas, o radar de barreiras documentadas e o diretório de instituições de
+apoio.</p>
+
+<h1>6 Considerações finais</h1>
+<p>A pergunta de pesquisa tem resposta descritiva nas duas frentes. A atividade exportadora da Paraíba é concentrada em poucos municípios
+(CR3 de 75,5%, HHI de 2.215) e em poucos produtos (CR3 de 76,9%, HHI de 2.114), o que confirma a expectativa
+X1. A trajetória do total estadual é dominada pelo coque de petróleo registrado em Cabedelo; sem ele, o núcleo produtivo local se mostra
+estável e cresceu 10,3% entre 2021 e 2025, em valores nominais. A margem extensiva é frágil, como previa a expectativa X2:
+28 dos 48 municípios exportadores aparecem de forma intermitente e somam apenas 3,7% do valor. Os destinos
+são mais diversificados (HHI de 743), mas essa diversificação depende quase toda de Campina Grande. Na frente documental, as
+barreiras se distribuem pelas seis categorias, com a financeira à frente na contagem de menções (22,2%)
+e a capacitação como a mais disseminada entre as fontes (75%).</p>
+<p>Os resultados têm limites que precisam acompanhar seu uso. A atribuição do Comex Stat segue o domicílio fiscal do exportador, e não o
+local de produção; os valores são nominais; 2026 é um período parcial; e a frequência de barreiras é documental, concentrada em uma
+pesquisa nacional e sem representatividade para as PMEs paraibanas. Sobretudo, o cruzamento com RAIS e CNPJ foi retirado do escopo, de
+modo que a pesquisa não mede quantas PMEs existem nos setores comercializáveis nem quantas delas exportam: a intermitência municipal é
+apenas um indicador indireto da atuação de firmas de menor porte.</p>
+<p>Para o CORECON-PB, os resultados sustentam cinco recomendações práticas:</p>
+<ul class="rec">
+<li>Focalizar as ações nos municípios e produtos da margem — os 41 municípios fora dos sete maiores e os 28
+intermitentes —, e não nos grandes polos, cuja dinâmica depende de poucas empresas e, no caso do coque, de operações portuárias.</li>
+<li>Combinar ações de primeira entrada com ações de manutenção no mercado externo, dado que 22 dos 28 municípios
+intermitentes não registraram exportação em 2026.</li>
+<li>Estruturar as oficinas em módulos que cubram as seis categorias de barreira, com prioridade para os módulos financeiro (formação de
+preço, capital de giro, câmbio e financiamento), de capacitação e gestão (plano de internacionalização e encaminhamento ao PEIEX e ao
+Sebrae) e de logística (frete, Incoterms, seguro e prazos).</li>
+<li>Usar os mercados sul-americanos (17,6% do valor de 2026) como porta de entrada para a primeira exportação e acompanhar o
+núcleo produtivo local separado do coque de petróleo.</li>
+<li>Adotar o portal do projeto (https://thiagopapel-econ.github.io/projeto-tpae-II/) como canal de orientação ao empresário e como base de acompanhamento, atualizando-o a cada nova
+extração do Comex Stat.</li>
+</ul>
+<p>Como agenda de continuidade, ficam o cruzamento com RAIS e CNPJ — para estimar o universo de PMEs por município e setor e a razão de
+presença exportadora, aproveitando a chave dos 223 municípios do IBGE já produzida —, a correspondência entre NCM e CNAE, a
+reextração do Comex Stat com detalhamento mensal e a revisão periódica das fontes documentais. Mesmo com o escopo ajustado, a pesquisa
+entrega ao CORECON-PB um diagnóstico reprodutível de onde e o que a Paraíba exporta e um roteiro concreto para reduzir a parcela
+informacional do custo de exportar das pequenas e médias empresas.</p>
+
+<h1 class="quebra">Referências</h1>
+<p class='ref'>AGÊNCIA BRASILEIRA DE PROMOÇÃO DE EXPORTAÇÕES E INVESTIMENTOS (APEXBRASIL). <i>Carta de Produtos e Serviços ao Cliente – PEIEX</i>. 2023. Disponível em: https://apexbrasil.com.br/content/dam/apexbrasil/arquivos/publicacoes/20231127%20Carta%20de%20Produtos%20e%20Servi%C3%A7os%20ApexBrasil%2011.2023.pdf. Acesso em: 9 dez. 2026.</p><p class='ref'>AGÊNCIA BRASILEIRA DE PROMOÇÃO DE EXPORTAÇÕES E INVESTIMENTOS (APEXBRASIL). <i>Programa de Aceleração para Exportação</i>. 2023. Disponível em: https://apexbrasil.com.br/br/pt/solucoes/todas-as-solucoes/programa-de-aceleracao-para-exportacao.html. Acesso em: 9 dez. 2026.</p><p class='ref'>BERNARD, A. B.; JENSEN, J. B. Exceptional exporter performance: cause, effect, or both? <i>Journal of International Economics</i>, v. 47, n. 1, p. 1-25, 1999.</p><p class='ref'>BRASIL. Ministério do Desenvolvimento, Indústria, Comércio e Serviços. <i>Comex Stat</i>: exportação por município. Brasília: MDIC, 2026. Disponível em: https://comexstat.mdic.gov.br. Acesso em: 22 out. 2026.</p><p class='ref'>BRASIL. Portal Único Siscomex. <i>Etapas da operacionalização da exportação</i>. [s.d.]. Disponível em: https://www.gov.br/siscomex/pt-br/servicos/aprendendo-a-exportar/9-operacionalizacao-da-exportacao/etapas-da-operacionalizacao-da-exportacao/. Acesso em: 9 dez. 2026.</p><p class='ref'>BRASIL. Receita Federal. <i>Manual de Habilitação no Siscomex</i>. 2026. Disponível em: https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/habilitacao/Habilitacao. Acesso em: 9 dez. 2026.</p><p class='ref'>CAVALCANTE, A. L.; FEITOSA, D. G.; SOUZA, A. C. L. M.; CARVALHO, E. B. S. <i>Da vulnerabilidade à desconcentração</i>: mudanças na pauta e destino das exportações dos estados nordestinos de 1996 a 2010. Fortaleza: IPECE, ago. 2012. (Texto para Discussão, n. 102). Disponível em: https://www.ipece.ce.gov.br/wp-content/uploads/sites/45/2014/02/TD_102.pdf. Acesso em: 22 nov. 2026.</p><p class='ref'>CONFEDERAÇÃO NACIONAL DA INDÚSTRIA (CNI). <i>Desafios à Competitividade das Exportações Brasileiras</i>. 2025. Disponível em: https://static.portaldaindustria.com.br/portaldaindustria/noticias/media/filer_public/82/7c/827c7572-f22d-4b76-b743-ffeb147c4e86/desafios_competitividade_exportacoes_2025.pdf. Acesso em: 9 dez. 2026.</p><p class='ref'>CONFEDERAÇÃO NACIONAL DA INDÚSTRIA (CNI). <i>Projeto para o Brasil 2050: Segurança para investir, estabilidade para crescer</i>. 2026. Disponível em: https://static.portaldaindustria.com.br/media/filer_public/ac/09/ac0997ef-aa68-480b-a95d-95af46dbad46/projeto_para_o_brasil_2050_web.pdf. Acesso em: 9 dez. 2026.</p><p class='ref'>DE NEGRI, J. A.; ARAÚJO, B. C. P. O. (org.). <i>As empresas brasileiras e o comércio internacional</i>. Brasília: Ipea, 2006.</p><p class='ref'>HAUSMANN, R.; RODRIK, D. Economic development as self-discovery. <i>Journal of Development Economics</i>, v. 72, n. 2, p. 603-633, 2003.</p><p class='ref'>INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). <i>Códigos dos municípios</i>: Paraíba (Divisão Territorial Brasileira). Rio de Janeiro: IBGE, 2026.</p><p class='ref'>MELITZ, M. J. The impact of trade on intra-industry reallocations and aggregate industry productivity. <i>Econometrica</i>, v. 71, n. 6, p. 1695-1725, 2003.</p><p class='ref'>SANTOS, C. C. <i>Exportações paraibanas e o perfil das empresas exportadoras entre o período de 2000 a 2013</i>. 2015. Trabalho de Conclusão de Curso (Graduação em Ciências Econômicas) – Universidade Federal da Paraíba, João Pessoa, 2015. Disponível em: https://repositorio.ufpb.br/jspui/handle/123456789/1936. Acesso em: 22 nov. 2026.</p><p class='ref'>SERVIÇO BRASILEIRO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS (SEBRAE). <i>As micro e pequenas empresas na exportação brasileira</i>: Brasil 1998-2013. Brasília: Sebrae, 2014. 122 p.</p><p class='ref'>SERVIÇO BRASILEIRO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS (SEBRAE). <i>Exportar: sua empresa também pode</i>. [s.d.]. Disponível em: https://loja.sebrae.com.br/exportar-sua-empresa-tambem-pode-1-372000026918. Acesso em: 9 dez. 2026.</p><p class='ref'>SERVIÇO BRASILEIRO DE APOIO ÀS MICRO E PEQUENAS EMPRESAS (SEBRAE). <i>Saiba como planejar a internacionalização para exportar melhor</i>. 2023. Disponível em: https://meuatendimento.sebrae.com.br/sites/PortalSebrae/artigos/saiba-como-planejar-a-internacionalizacao-para-exportar-melhor,b08c8a4c7a396810VgnVCM1000001b00320aRCRD. Acesso em: 9 dez. 2026.</p><p class='ref'>U.S. DEPARTMENT OF JUSTICE; FEDERAL TRADE COMMISSION. <i>Horizontal merger guidelines</i>. Washington, DC, 2010.</p>
+
+<h1>Apêndice A – Repositório, scripts e portal</h1>
+<p>Repositório público: https://github.com/thiagopapel-econ/projeto-tpae-II. Portal: https://thiagopapel-econ.github.io/projeto-tpae-II/. Tratamento e 57 testes de integridade: <i>codigo/E05_tratamento_dados.ipynb</i>.
+Indicadores e Figuras 1–5: <i>codigo/e07_figuras.py</i>. Chave IBGE: <i>codigo/e08_chave_ibge.py</i>. Codificação documental e
+frequência de barreiras: <i>codigo/e09_frente3_barreiras.py</i> e <i>codigo/e09_frente3_documentos.py</i>. Este relatório e a Figura 6:
+<i>codigo/e10_relatorio_final.py</i>. Dados brutos em <i>dados/brutos/</i>; tabelas tratadas e dicionário de dados em
+<i>dados/tratados/</i>; análise documental e roteiro em <i>relatorio/frente3/</i>.</p>
+
+<h1>Apêndice B – Declaração de uso de inteligência artificial</h1>
+<p>A equipe utilizou o assistente Claude (Anthropic) para propor a estrutura do relatório, apoiar a redação das seções a partir das
+entregas anteriores, escrever os scripts que calculam os indicadores, compatibilizam a chave municipal ao código IBGE, padronizam a
+codificação documental e geram as figuras, o portal e esta versão consolidada. Os números do texto são calculados pelos scripts a partir
+das tabelas tratadas e conferidos automaticamente com os valores validados nas entregas anteriores; as referências devem ser checadas na
+fonte original. A responsabilidade pelo conteúdo é da equipe.</p>
+</body></html>

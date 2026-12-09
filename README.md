@@ -3,12 +3,12 @@
 [![Portal Web](https://img.shields.io/badge/Portal_Web-Acessar_Dashboard-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://thiagopapel-econ.github.io/projeto-tpae-II/)
 [![UFPB](https://img.shields.io/badge/UFPB-Ciências_Econômicas-0F172A?style=for-the-badge)](https://www.ufpb.br/)
 [![Demandante](https://img.shields.io/badge/Demandante-CORECON--PB-1E3A8A?style=for-the-badge)](https://coreconpb.org.br/)
-[![Status](https://img.shields.io/badge/Status-Pesquisa_concluída_(escopo_final)-059669?style=for-the-badge)](#situação-e-próximos-passos)
+[![Status](https://img.shields.io/badge/Status-Relatório_final_publicado-059669?style=for-the-badge)](relatorio/E10_equipe03_final.pdf)
 
 > **Disciplina:** Técnicas de Pesquisa e Análise Econômica II (`PSAE00320`) · Turma 01 · 2026.2 · UFPB  
 > **Professor:** Alessio Tony Cavalcanti de Almeida  
 > **Demandante:** Conselho Regional de Economia da Paraíba (CORECON-PB) — Eixo 7  
-> **Entrega atual:** 7 — Versão preliminar do relatório ([`relatorio/E07_equipe03_preliminar.pdf`](relatorio/E07_equipe03_preliminar.pdf))
+> **Entrega atual:** Relatório final ([`relatorio/E10_equipe03_final.pdf`](relatorio/E10_equipe03_final.pdf)). Versão preliminar: [`relatorio/E07_equipe03_preliminar.pdf`](relatorio/E07_equipe03_preliminar.pdf).
 
 ---
 
@@ -37,7 +37,7 @@ O objetivo é subsidiar o **CORECON-PB** na escolha de municípios e setores pri
 * **Margem Extensiva Frágil:** **28 dos 48** municípios exportadores operam de forma intermitente (1 a 4 anos) e respondem por apenas **3,7%** do valor acumulado.
 * **Destinos (2026, período parcial):** 64 países atendidos (`HHI destinos = 743`); a diversificação depende sobretudo de Campina Grande (44 países).
 
-*(Detalhes metodológicos, figuras completas e limitações estão documentados no [relatório preliminar](relatorio/E07_equipe03_preliminar.pdf)).*
+*(Detalhes metodológicos, figuras completas e limitações estão documentados no [relatório final](relatorio/E10_equipe03_final.pdf)).*
 
 ---
 
@@ -63,7 +63,9 @@ projeto-tpae-II/
 │   ├── e07_figuras.py                  # Cálculo de indicadores, figuras e Tabela 1 da Entrega 7
 │   ├── e08_chave_ibge.py               # Ligação da chave municipal ao código IBGE (13 testes)
 │   ├── e09_frente3_barreiras.py        # Frente 3: padronização da codificação e frequência de barreiras (15 testes)
-│   └── e09_frente3_documentos.py       # Frente 3: análise, roteiro e LEIA-ME gerados a partir das tabelas
+│   ├── e09_frente3_documentos.py       # Frente 3: análise, roteiro e LEIA-ME gerados a partir das tabelas
+│   ├── e10_relatorio_final.py          # Relatório final: números conferidos, Figura 6 e HTML
+│   └── e10_html_para_pdf.mjs           # Conversão do HTML do relatório final em PDF
 ├── dados/
 │   ├── referencia/                     # municipios_ibge_pb.csv: 223 municípios, código IBGE e chave
 │   ├── brutos/                         # Planilhas originais do Comex Stat (imutáveis)
@@ -86,7 +88,9 @@ projeto-tpae-II/
     ├── E03_equipe03_plano.pdf
     ├── E05_equipe03_qualidade_dados.pdf
     ├── E07_equipe03_preliminar.pdf
-    ├── figuras/                        # Figuras 1–5 e tabela1_descritivas.csv (geradas por e07_figuras.py)
+    ├── E10_equipe03_final.pdf          # Relatório final (gerado por e10_relatorio_final.py)
+    ├── fonte/                          # HTML-fonte do relatório final
+    ├── figuras/                        # Figuras 1–5 (e07_figuras.py), Figura 6 (e10) e tabela1_descritivas.csv
     └── frente3/                        # Análise documental, roteiro para PMEs e LEIA-ME (gerados por e09)
 ```
 
@@ -112,7 +116,13 @@ projeto-tpae-II/
    python codigo/e09_frente3_documentos.py
    ```
    O primeiro padroniza a codificação (15 testes) e grava as três tabelas em `dados/tratados/`; o segundo gera a análise, o roteiro e o LEIA-ME em `relatorio/frente3/` a partir dessas tabelas.
-5. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
+5. **Relatório final:**
+   ```bash
+   python codigo/e10_relatorio_final.py
+   node codigo/e10_html_para_pdf.mjs
+   ```
+   O primeiro calcula todos os números do texto a partir de `dados/tratados/`, confere-os com os valores validados, gera a Figura 6 e grava o HTML em `relatorio/fonte/`; o segundo converte o HTML em `relatorio/E10_equipe03_final.pdf` (requer Node e Playwright com Chromium).
+6. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
 
 Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entrada. Ao ler os CSVs, use `dtype=str` para os códigos SH4, para preservar o zero à esquerda (ex.: `"0807"`).
 
@@ -127,7 +137,7 @@ Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entr
 - [x] Ligação da chave municipal ao código IBGE (`e08_chave_ibge.py`; 48/48 exportadores ligados)
 - [x] Codificação documental das etapas e barreiras e roteiro de preparação para exportar (Frente 3; 18 registros na frequência)
 - [x] Ajuste de escopo da Entrega Final: pesquisa consolidada com Comex Stat (2021–2026), IBGE e documentos institucionais
-- [ ] Relatório final (documento)
+- [x] Relatório final ([`relatorio/E10_equipe03_final.pdf`](relatorio/E10_equipe03_final.pdf))
 
 ---
 
