@@ -1,0 +1,224 @@
+codigo_ibge,municipio_nome_ibge,municipio_chave
+2500106,Água Branca,agua branca|pb
+2500205,Aguiar,aguiar|pb
+2500304,Alagoa Grande,alagoa grande|pb
+2500403,Alagoa Nova,alagoa nova|pb
+2500502,Alagoinha,alagoinha|pb
+2500536,Alcantil,alcantil|pb
+2500577,Algodão de Jandaíra,algodao de jandaira|pb
+2500601,Alhandra,alhandra|pb
+2500700,São João do Rio do Peixe,sao joao do rio do peixe|pb
+2500734,Amparo,amparo|pb
+2500775,Aparecida,aparecida|pb
+2500809,Araçagi,aracagi|pb
+2500908,Arara,arara|pb
+2501005,Araruna,araruna|pb
+2501104,Areia,areia|pb
+2501153,Areia de Baraúnas,areia de baraunas|pb
+2501203,Areial,areial|pb
+2501302,Aroeiras,aroeiras|pb
+2501351,Assunção,assuncao|pb
+2501401,Baía da Traição,baia da traicao|pb
+2501500,Bananeiras,bananeiras|pb
+2501534,Baraúna,barauna|pb
+2501575,Barra de Santana,barra de santana|pb
+2501609,Barra de Santa Rosa,barra de santa rosa|pb
+2501708,Barra de São Miguel,barra de sao miguel|pb
+2501807,Bayeux,bayeux|pb
+2501906,Belém,belem|pb
+2502003,Belém do Brejo do Cruz,belem do brejo do cruz|pb
+2502052,Bernardino Batista,bernardino batista|pb
+2502102,Boa Ventura,boa ventura|pb
+2502151,Boa Vista,boa vista|pb
+2502201,Bom Jesus,bom jesus|pb
+2502300,Bom Sucesso,bom sucesso|pb
+2502409,Bonito de Santa Fé,bonito de santa fe|pb
+2502508,Boqueirão,boqueirao|pb
+2502607,Igaracy,igaracy|pb
+2502706,Borborema,borborema|pb
+2502805,Brejo do Cruz,brejo do cruz|pb
+2502904,Brejo dos Santos,brejo dos santos|pb
+2503001,Caaporã,caapora|pb
+2503100,Cabaceiras,cabaceiras|pb
+2503209,Cabedelo,cabedelo|pb
+2503308,Cachoeira dos Índios,cachoeira dos indios|pb
+2503407,Cacimba de Areia,cacimba de areia|pb
+2503506,Cacimba de Dentro,cacimba de dentro|pb
+2503555,Cacimbas,cacimbas|pb
+2503605,Caiçara,caicara|pb
+2503704,Cajazeiras,cajazeiras|pb
+2503753,Cajazeirinhas,cajazeirinhas|pb
+2503803,Caldas Brandão,caldas brandao|pb
+2503902,Camalaú,camalau|pb
+2504009,Campina Grande,campina grande|pb
+2504033,Capim,capim|pb
+2504074,Caraúbas,caraubas|pb
+2504108,Carrapateira,carrapateira|pb
+2504157,Casserengue,casserengue|pb
+2504207,Catingueira,catingueira|pb
+2504306,Catolé do Rocha,catole do rocha|pb
+2504355,Caturité,caturite|pb
+2504405,Conceição,conceicao|pb
+2504504,Condado,condado|pb
+2504603,Conde,conde|pb
+2504702,Congo,congo|pb
+2504801,Coremas,coremas|pb
+2504850,Coxixola,coxixola|pb
+2504900,Cruz do Espírito Santo,cruz do espirito santo|pb
+2505006,Cubati,cubati|pb
+2505105,Cuité,cuite|pb
+2505204,Cuitegi,cuitegi|pb
+2505238,Cuité de Mamanguape,cuite de mamanguape|pb
+2505279,Curral de Cima,curral de cima|pb
+2505303,Curral Velho,curral velho|pb
+2505352,Damião,damiao|pb
+2505402,Desterro,desterro|pb
+2505501,Vista Serrana,vista serrana|pb
+2505600,Diamante,diamante|pb
+2505709,Dona Inês,dona ines|pb
+2505808,Duas Estradas,duas estradas|pb
+2505907,Emas,emas|pb
+2506004,Esperança,esperanca|pb
+2506103,Fagundes,fagundes|pb
+2506202,Frei Martinho,frei martinho|pb
+2506251,Gado Bravo,gado bravo|pb
+2506301,Guarabira,guarabira|pb
+2506400,Gurinhém,gurinhem|pb
+2506509,Gurjão,gurjao|pb
+2506608,Ibiara,ibiara|pb
+2506707,Imaculada,imaculada|pb
+2506806,Ingá,inga|pb
+2506905,Itabaiana,itabaiana|pb
+2507002,Itaporanga,itaporanga|pb
+2507101,Itapororoca,itapororoca|pb
+2507200,Itatuba,itatuba|pb
+2507309,Jacaraú,jacarau|pb
+2507408,Jericó,jerico|pb
+2507507,João Pessoa,joao pessoa|pb
+2507606,Juarez Távora,juarez tavora|pb
+2507705,Juazeirinho,juazeirinho|pb
+2507804,Junco do Seridó,junco do serido|pb
+2507903,Juripiranga,juripiranga|pb
+2508000,Juru,juru|pb
+2508109,Lagoa,lagoa|pb
+2508208,Lagoa de Dentro,lagoa de dentro|pb
+2508307,Lagoa Seca,lagoa seca|pb
+2508406,Lastro,lastro|pb
+2508505,Livramento,livramento|pb
+2508554,Logradouro,logradouro|pb
+2508604,Lucena,lucena|pb
+2508703,Mãe d'Água,mae d'agua|pb
+2508802,Malta,malta|pb
+2508901,Mamanguape,mamanguape|pb
+2509008,Manaíra,manaira|pb
+2509057,Marcação,marcacao|pb
+2509107,Mari,mari|pb
+2509156,Marizópolis,marizopolis|pb
+2509206,Massaranduba,massaranduba|pb
+2509305,Mataraca,mataraca|pb
+2509339,Matinhas,matinhas|pb
+2509370,Mato Grosso,mato grosso|pb
+2509396,Maturéia,matureia|pb
+2509404,Mogeiro,mogeiro|pb
+2509503,Montadas,montadas|pb
+2509602,Monte Horebe,monte horebe|pb
+2509701,Monteiro,monteiro|pb
+2509800,Mulungu,mulungu|pb
+2509909,Natuba,natuba|pb
+2510006,Nazarezinho,nazarezinho|pb
+2510105,Nova Floresta,nova floresta|pb
+2510204,Nova Olinda,nova olinda|pb
+2510303,Nova Palmeira,nova palmeira|pb
+2510402,Olho d'Água,olho d'agua|pb
+2510501,Olivedos,olivedos|pb
+2510600,Ouro Velho,ouro velho|pb
+2510659,Parari,parari|pb
+2510709,Passagem,passagem|pb
+2510808,Patos,patos|pb
+2510907,Paulista,paulista|pb
+2511004,Pedra Branca,pedra branca|pb
+2511103,Pedra Lavrada,pedra lavrada|pb
+2511202,Pedras de Fogo,pedras de fogo|pb
+2511301,Piancó,pianco|pb
+2511400,Picuí,picui|pb
+2511509,Pilar,pilar|pb
+2511608,Pilões,piloes|pb
+2511707,Pilõezinhos,piloezinhos|pb
+2511806,Pirpirituba,pirpirituba|pb
+2511905,Pitimbu,pitimbu|pb
+2512002,Pocinhos,pocinhos|pb
+2512036,Poço Dantas,poco dantas|pb
+2512077,Poço de José de Moura,poco de jose de moura|pb
+2512101,Pombal,pombal|pb
+2512200,Prata,prata|pb
+2512309,Princesa Isabel,princesa isabel|pb
+2512408,Puxinanã,puxinana|pb
+2512507,Queimadas,queimadas|pb
+2512606,Quixaba,quixaba|pb
+2512705,Remígio,remigio|pb
+2512721,Pedro Régis,pedro regis|pb
+2512747,Riachão,riachao|pb
+2512754,Riachão do Bacamarte,riachao do bacamarte|pb
+2512762,Riachão do Poço,riachao do poco|pb
+2512788,Riacho de Santo Antônio,riacho de santo antonio|pb
+2512804,Riacho dos Cavalos,riacho dos cavalos|pb
+2512903,Rio Tinto,rio tinto|pb
+2513000,Salgadinho,salgadinho|pb
+2513109,Salgado de São Félix,salgado de sao felix|pb
+2513158,Santa Cecília,santa cecilia|pb
+2513208,Santa Cruz,santa cruz|pb
+2513307,Santa Helena,santa helena|pb
+2513356,Santa Inês,santa ines|pb
+2513406,Santa Luzia,santa luzia|pb
+2513505,Santana de Mangueira,santana de mangueira|pb
+2513604,Santana dos Garrotes,santana dos garrotes|pb
+2513653,Joca Claudino,joca claudino|pb
+2513703,Santa Rita,santa rita|pb
+2513802,Santa Teresinha,santa teresinha|pb
+2513851,Santo André,santo andre|pb
+2513901,São Bento,sao bento|pb
+2513927,São Bentinho,sao bentinho|pb
+2513943,São Domingos do Cariri,sao domingos do cariri|pb
+2513968,São Domingos,sao domingos|pb
+2513984,São Francisco,sao francisco|pb
+2514008,São João do Cariri,sao joao do cariri|pb
+2514107,São João do Tigre,sao joao do tigre|pb
+2514206,São José da Lagoa Tapada,sao jose da lagoa tapada|pb
+2514305,São José de Caiana,sao jose de caiana|pb
+2514404,São José de Espinharas,sao jose de espinharas|pb
+2514453,São José dos Ramos,sao jose dos ramos|pb
+2514503,São José de Piranhas,sao jose de piranhas|pb
+2514552,São José de Princesa,sao jose de princesa|pb
+2514602,São José do Bonfim,sao jose do bonfim|pb
+2514651,São José do Brejo do Cruz,sao jose do brejo do cruz|pb
+2514701,São José do Sabugi,sao jose do sabugi|pb
+2514800,São José dos Cordeiros,sao jose dos cordeiros|pb
+2514909,São Mamede,sao mamede|pb
+2515005,São Miguel de Taipu,sao miguel de taipu|pb
+2515104,São Sebastião de Lagoa de Roça,sao sebastiao da lagoa de roca|pb
+2515203,São Sebastião do Umbuzeiro,sao sebastiao do umbuzeiro|pb
+2515302,Sapé,sape|pb
+2515401,São Vicente do Seridó,serido|pb
+2515500,Serra Branca,serra branca|pb
+2515609,Serra da Raiz,serra da raiz|pb
+2515708,Serra Grande,serra grande|pb
+2515807,Serra Redonda,serra redonda|pb
+2515906,Serraria,serraria|pb
+2515930,Sertãozinho,sertaozinho|pb
+2515971,Sobrado,sobrado|pb
+2516003,Solânea,solanea|pb
+2516102,Soledade,soledade|pb
+2516151,Sossêgo,sossego|pb
+2516201,Sousa,sousa|pb
+2516300,Sumé,sume|pb
+2516409,Tacima,tacima|pb
+2516508,Taperoá,taperoa|pb
+2516607,Tavares,tavares|pb
+2516706,Teixeira,teixeira|pb
+2516755,Tenório,tenorio|pb
+2516805,Triunfo,triunfo|pb
+2516904,Uiraúna,uirauna|pb
+2517001,Umbuzeiro,umbuzeiro|pb
+2517100,Várzea,varzea|pb
+2517209,Vieirópolis,vieiropolis|pb
+2517407,Zabelê,zabele|pb

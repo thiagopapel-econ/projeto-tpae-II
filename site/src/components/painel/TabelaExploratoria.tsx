@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { ARQUIVOS, type Dados } from "../../lib/dados";
 import { num, usdInteiro } from "../../lib/formato";
 
-type Aba = "produto" | "pais" | "consolidado";
+type Aba = "produto" | "pais" | "consolidado" | "ibge";
 
-interface Coluna { chave: string; rotulo: string; tipo: "texto" | "usd" | "num" | "pct" | "dec" }
+interface Coluna { chave: string; rotulo: string; tipo: "texto" | "usd" | "num" | "pct" | "dec" | "bool" }
 
 const COLUNAS: Record<Aba, Coluna[]> = {
   produto: [
@@ -29,6 +29,7 @@ const COLUNAS: Record<Aba, Coluna[]> = {
   consolidado: [
     { chave: "rank_fob_2021_2025", rotulo: "Rank", tipo: "texto" },
     { chave: "municipio_nome", rotulo: "Município", tipo: "texto" },
+    { chave: "codigo_ibge", rotulo: "Cód. IBGE", tipo: "texto" },
     { chave: "fob_total_2021_2025", rotulo: "FOB 2021–2025 (US$)", tipo: "usd" },
     { chave: "part_estado_fob_2021_2025_pct", rotulo: "% estado", tipo: "pct" },
     { chave: "anos_com_registro_2021_2025", rotulo: "Anos c/ registro", tipo: "texto" },
@@ -38,31 +39,46 @@ const COLUNAS: Record<Aba, Coluna[]> = {
     { chave: "n_paises_2026", rotulo: "Nº países 2026", tipo: "texto" },
     { chave: "pais_principal_2026", rotulo: "País principal 2026", tipo: "texto" },
   ],
+  ibge: [
+    { chave: "codigo_ibge", rotulo: "Cód. IBGE", tipo: "texto" },
+    { chave: "municipio_nome_ibge", rotulo: "Município (IBGE)", tipo: "texto" },
+    { chave: "municipio_nome_comex", rotulo: "Nome no Comex Stat", tipo: "texto" },
+    { chave: "exportador_2021_2025", rotulo: "Exportou 2021–2025", tipo: "bool" },
+    { chave: "exportador_2026", rotulo: "Exportou 2026", tipo: "bool" },
+    { chave: "fob_total_2021_2025", rotulo: "FOB 2021–2025 (US$)", tipo: "usd" },
+    { chave: "anos_com_registro_2021_2025", rotulo: "Anos c/ registro", tipo: "texto" },
+    { chave: "fob_2026", rotulo: "FOB 2026 (US$)", tipo: "usd" },
+  ],
 };
 
 const ABAS: { id: Aba; rotulo: string; descricao: string }[] = [
   { id: "produto", rotulo: "Município × SH4 × ano (2021–2025)", descricao: "Uma linha por município, produto SH4 e ano com registro." },
   { id: "pais", rotulo: "Município × país (2026)", descricao: "Uma linha por município e país de destino em 2026 (período parcial)." },
   { id: "consolidado", rotulo: "Consolidado por município", descricao: "Uma linha por município exportador. Vazio = sem registro (não é zero)." },
+  { id: "ibge", rotulo: "Todos os 223 municípios (IBGE)", descricao: "Uma linha por município paraibano, com código IBGE e presença exportadora — base para o cruzamento com RAIS e CNPJ." },
 ];
 
 const BUSCA: Record<Aba, string[]> = {
   produto: ["municipio_nome", "sh4", "descricao_sh4"],
   pais: ["municipio_nome", "pais"],
-  consolidado: ["municipio_nome", "produto_principal_sh4", "produto_principal_descricao", "pais_principal_2026"],
+  consolidado: ["municipio_nome", "codigo_ibge", "produto_principal_sh4", "produto_principal_descricao", "pais_principal_2026"],
+  ibge: ["municipio_nome_ibge", "municipio_nome_comex", "codigo_ibge"],
 };
 
 const POR_PAGINA = 15;
 const normalizar = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 function formatar(v: unknown, tipo: Coluna["tipo"]) {
-  if (v == null || v === "") return <span className="text-slate-400" title="Sem registro">—</span>;
+  if (tipo !== "bool" && (v == null || v === "")) return <span className="text-slate-400" title="Sem registro">—</span>;
   const n = Number(v);
   switch (tipo) {
     case "usd": return usdInteiro(n);
     case "num": return num(n);
     case "pct": return `${num(n, 2)}%`;
     case "dec": return num(n, 2);
+    case "bool": return v === true
+      ? <span className="font-semibold text-marinho-900">Sim</span>
+      : <span className="text-slate-400">Não</span>;
     default: return String(v);
   }
 }
@@ -96,11 +112,12 @@ export function TabelaExploratoria({ dados }: { dados: Dados }) {
   const paginas = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
   const pag = Math.min(pagina, paginas - 1);
   const visiveis = filtradas.slice(pag * POR_PAGINA, (pag + 1) * POR_PAGINA);
-  const somaFob = filtradas.reduce((s, l) => s + (Number(l[aba === "consolidado" ? "fob_total_2021_2025" : "valor_fob_usd"]) || 0), 0);
+  const somaFob = filtradas.reduce((s, l) => s + (Number(l[aba === "consolidado" || aba === "ibge" ? "fob_total_2021_2025" : "valor_fob_usd"]) || 0), 0);
 
   const trocarAba = (a: Aba) => {
     setAba(a); setPagina(0); setAno("todos");
-    setOrdem({ chave: a === "consolidado" ? "fob_total_2021_2025" : "valor_fob_usd", desc: true });
+    setOrdem(a === "ibge" ? { chave: "codigo_ibge", desc: false }
+      : { chave: a === "consolidado" ? "fob_total_2021_2025" : "valor_fob_usd", desc: true });
   };
   const ordenar = (chave: string) => {
     setOrdem((o) => ({ chave, desc: o.chave === chave ? !o.desc : true })); setPagina(0);
@@ -136,7 +153,7 @@ export function TabelaExploratoria({ dados }: { dados: Dados }) {
           <span className="sr-only">Buscar</span>
           <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="currentColor"><path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 103.4 9.8l3.1 3.2a.8.8 0 101.1-1.1l-3.1-3.2A5.5 5.5 0 009 3.5zM5 9a4 4 0 118 0 4 4 0 01-8 0z" clipRule="evenodd" /></svg>
           <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setPagina(0); }}
-            placeholder={aba === "pais" ? "Ex.: Campina Grande, Espanha…" : "Ex.: Cabedelo, 0807, calçado…"}
+            placeholder={aba === "pais" ? "Ex.: Campina Grande, Espanha…" : aba === "ibge" ? "Ex.: Patos, 2504009…" : "Ex.: Cabedelo, 0807, calçado…"}
             className="w-full rounded-lg border-0 py-2 pl-9 pr-3 text-sm text-slate-800 ring-1 ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-royal" />
         </label>
         {aba === "produto" && (

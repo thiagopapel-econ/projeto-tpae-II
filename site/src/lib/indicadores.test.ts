@@ -12,6 +12,7 @@ const dados = parseDados({
   produto: ler(ARQUIVOS.produto),
   pais: ler(ARQUIVOS.pais),
   consolidado: ler(ARQUIVOS.consolidado),
+  ibge: ler(ARQUIVOS.ibge),
 });
 const ind = calcularIndicadores(dados);
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -24,6 +25,18 @@ describe("leitura das bases", () => {
   });
   it("SH4 preserva zero à esquerda", () => {
     expect(dados.produto.some((l) => l.sh4 === "0807")).toBe(true);
+  });
+});
+
+describe("frente 1: ligação ao código IBGE", () => {
+  it("223 municípios, códigos únicos e todos os exportadores ligados", () => {
+    expect(dados.ibge).toHaveLength(223);
+    expect(new Set(dados.ibge.map((m) => m.codigo_ibge)).size).toBe(223);
+    expect(dados.ibge.every((m) => /^25\d{5}$/.test(m.codigo_ibge))).toBe(true);
+    expect(dados.consolidado.every((c) => c.codigo_ibge != null)).toBe(true);
+    expect(dados.ibge.filter((m) => m.exportador_2021_2025)).toHaveLength(48);
+    expect(dados.ibge.filter((m) => m.exportador_2026)).toHaveLength(25);
+    expect(dados.consolidado.find((c) => c.municipio_chave === "serido|pb")!.codigo_ibge).toBe("2515401");
   });
 });
 

@@ -11,6 +11,7 @@ const PIPELINE = [
   { t: "Tratamento (E05)", d: "Python + pandas: leitura como texto (preserva o SH4 \"0807\"), chave municipal padronizada, formato largo → longo, sem exclusões nem imputações." },
   { t: "57 testes", d: "Contagens, totais, chaves e consistência comparados às bases originais. O notebook interrompe a execução se algum falhar: 57/57 aprovados." },
   { t: "Indicadores (E07)", d: "e07_figuras.py lê apenas as tabelas tratadas e calcula participações, CR3, HHI, frequência de registro e diversificação." },
+  { t: "Código IBGE", d: "e08_chave_ibge.py liga a chave municipal aos 223 códigos IBGE da PB (13 testes) e gera municipios_pb_ibge.csv, base para RAIS e CNPJ." },
   { t: "Este portal", d: "Recalcula os mesmos indicadores no navegador a partir dos CSVs de dados/tratados/, com teste automatizado de fidelidade ao relatório." },
 ];
 
@@ -49,7 +50,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
       </div>
 
       <h3 className="mt-14 text-xl font-semibold text-white">Pipeline reprodutível</h3>
-      <ol className="mt-5 grid gap-4 md:grid-cols-5">
+      <ol className="mt-5 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
         {PIPELINE.map((p, i) => (
           <li key={p.t} className="relative rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-royal text-sm font-bold text-white">{i + 1}</span>
@@ -68,6 +69,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
           ["Repositório no GitHub", REPO],
           ["Notebook E05 (tratamento + 57 testes)", `${REPO}/blob/main/codigo/E05_tratamento_dados.ipynb`],
           ["Script e07_figuras.py", `${REPO}/blob/main/codigo/e07_figuras.py`],
+          ["Script e08_chave_ibge.py", `${REPO}/blob/main/codigo/e08_chave_ibge.py`],
           ["Dicionário de dados", `${REPO}/blob/main/dados/tratados/dicionario_dados.csv`],
           ["Relatório preliminar (PDF)", `${REPO}/blob/main/relatorio/E07_equipe03_preliminar.pdf`],
         ].map(([r, u]) => (
@@ -113,7 +115,7 @@ export function Metodologia({ ind }: { ind: Indicadores }) {
           <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
             <li><strong className="text-white">RAIS e CNPJ:</strong> universo de PMEs em setores comercializáveis, razão de presença exportadora e associação com emprego formal (objetivo ii).</li>
             <li><strong className="text-white">Codificação documental:</strong> Sebrae, ApexBrasil, Portal Único Siscomex e CNI nas seis categorias de barreira e roteiro de etapas (objetivo iii).</li>
-            <li><strong className="text-white">Chave IBGE:</strong> ligar a chave municipal ao código IBGE e reextrair o Comex Stat com detalhamento mensal.</li>
+            <li><strong className="text-white">Comex Stat mensal:</strong> reextrair as bases com detalhamento mensal para comparar 2026 com anos anteriores. <span className="text-emerald-300">(A ligação ao código IBGE já foi concluída.)</span></li>
             <li><strong className="text-white">Validações:</strong> conferência com os painéis estaduais do MDIC e definição do critério de porte.</li>
           </ul>
         </article>

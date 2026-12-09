@@ -28,15 +28,18 @@ Fonte	Uso	Situação
 Comex Stat (MDIC), exportação por município	Valor FOB e peso por município × SH4 (2021–2025) e município × país (2026)	Extraído em 22/10/2026 e tratado (E05)
 RAIS (via Base dos Dados)	Estabelecimentos, vínculos e remuneração por porte e CNAE	Próxima etapa
 Cadastro aberto de CNPJ (Receita Federal)	Universo de empresas por porte e CNAE	Próxima etapa
-IBGE / CONCLA	Código de município e correspondência NCM × CNAE 2.0	Próxima etapa
+IBGE	Código de município (223 municípios da PB)	Ligado às bases tratadas (e08_chave_ibge.py)
+IBGE / CONCLA	Correspondência NCM × CNAE 2.0	Próxima etapa
 Documentos institucionais (Sebrae, ApexBrasil, Portal Único Siscomex, MRE, CNI)	Etapas e barreiras do processo exportador	Próxima etapa
 Estrutura do repositório
 projeto-tpae-II/
 ├── README.md
 ├── codigo/
 │   ├── E05_tratamento_dados.ipynb      # tratamento e 57 testes de integridade (Entrega 5)
-│   └── e07_figuras.py                  # indicadores, figuras e Tabela 1 da Entrega 7
+│   ├── e07_figuras.py                  # indicadores, figuras e Tabela 1 da Entrega 7
+│   └── e08_chave_ibge.py               # ligação da chave municipal ao código IBGE (13 testes)
 ├── dados/
+│   ├── referencia/                     # municipios_ibge_pb.csv: 223 municípios, código IBGE e chave
 │   ├── brutos/                         # planilhas originais do Comex Stat (não editadas)
 │   │   ├── H_EXPORTACAO_POR_MUNICIPIO_2021-01_2025-12_DT20261022.xlsx
 │   │   └── H_EXPORTACAO_POR_MUNICIPIO_2026-01_2026-12_DT20261022.xlsx
@@ -45,6 +48,7 @@ projeto-tpae-II/
 │       ├── exportacoes_municipio_pais_2026.csv
 │       ├── exportacoes_municipio_consolidado.csv
 │       ├── base_processada_exportacoes_PB.xlsx
+│       ├── municipios_pb_ibge.csv      # 223 municípios com código IBGE e presença exportadora
 │       └── dicionario_dados.csv        # dicionário das variáveis
 ├── site/                               # portal web (React + Vite): painel de dados e trilha para PMEs
 ├── docs/                               # material de fundamentação (Incoterms, MRE, documentos básicos)
@@ -58,6 +62,7 @@ Tratamento (E05): abra codigo/E05_tratamento_dados.ipynb no Google Colab e execu
 Indicadores e figuras (E07):
 pip install pandas matplotlib
 python codigo/e07_figuras.py dados/tratados relatorio/figuras
+Código IBGE (frente 1): python codigo/e08_chave_ibge.py dados — valida a correspondência (13 testes) e grava dados/tratados/municipios_pb_ibge.csv sem alterar as tabelas da E05.
 O script lê apenas as tabelas tratadas e não altera nenhum arquivo de entrada.
 Ao ler os CSVs, use dtype=str para os códigos SH4, para preservar o zero à esquerda (ex.: "0807").
 
@@ -68,7 +73,8 @@ Situação e próximos passos
  Entrega 3 — Problema, pergunta e plano de pesquisa
  Entrega 5 — Tratamento e qualidade dos dados (57/57 testes aprovados)
  Entrega 7 — Versão preliminar do relatório
- Ligação da chave municipal ao código IBGE e reextração do Comex Stat com detalhamento mensal
+ Ligação da chave municipal ao código IBGE (e08_chave_ibge.py; 48/48 exportadores ligados)
+ Reextração do Comex Stat com detalhamento mensal
  RAIS e CNPJ: universo de PMEs, razão de presença exportadora e associação com emprego formal
  Codificação documental das etapas e barreiras e roteiro de preparação para exportar
  Relatório final
