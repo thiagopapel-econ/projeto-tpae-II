@@ -150,7 +150,7 @@ export const INSTITUICOES: Instituicao[] = [
     nome: "Conselho Regional de Economia da Paraíba",
     papel:
       "Demandante do projeto. Atua na redução do custo informacional: priorização de municípios e setores, ações de capacitação e articulação entre as instituições de apoio.",
-    url: "https://www.coreconpb.org.br",
+    url: "https://coreconpb.org.br/",
   },
   {
     sigla: "Sebrae-PB",
