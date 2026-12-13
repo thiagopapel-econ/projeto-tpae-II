@@ -89,6 +89,7 @@ projeto-tpae-II/
     ├── E05_equipe03_qualidade_dados.pdf
     ├── E07_equipe03_preliminar.pdf
     ├── E10_equipe03_final.pdf          # Relatório final (gerado por e10_relatorio_final.py)
+    ├── E07_equipe03_relatorio_final.pdf # Cópia idêntica com o nome exigido no SIGAA
     ├── fonte/                          # HTML-fonte do relatório final
     ├── figuras/                        # Figuras 1–5 (e07_figuras.py), Figura 6 (e10) e tabela1_descritivas.csv
     └── frente3/                        # Análise documental, roteiro para PMEs e LEIA-ME (gerados por e09)
@@ -121,7 +122,7 @@ projeto-tpae-II/
    python codigo/e10_relatorio_final.py
    node codigo/e10_html_para_pdf.mjs
    ```
-   O primeiro calcula todos os números do texto a partir de `dados/tratados/`, confere-os com os valores validados, gera a Figura 6 e grava o HTML em `relatorio/fonte/`; o segundo converte o HTML em `relatorio/E10_equipe03_final.pdf` (requer Node e Playwright com Chromium).
+   O primeiro calcula todos os números do texto a partir de `dados/tratados/`, confere-os com os valores validados e o limite de 200 palavras do resumo, gera a Figura 6 e grava o HTML em `relatorio/fonte/`; o segundo converte o HTML em `relatorio/E10_equipe03_final.pdf`, grava a cópia `relatorio/E07_equipe03_relatorio_final.pdf` (nome do SIGAA) e confere se o corpo do texto tem de 12 a 20 páginas (requer Node, Playwright com Chromium e pdftotext).
 6. **Portal web:** `cd site && npm install && npm run dev`. Instruções em [`site/README.md`](site/README.md).
 
 Os scripts leem apenas as tabelas tratadas e não alteram nenhum arquivo de entrada. Ao ler os CSVs, use `dtype=str` para os códigos SH4, para preservar o zero à esquerda (ex.: `"0807"`).

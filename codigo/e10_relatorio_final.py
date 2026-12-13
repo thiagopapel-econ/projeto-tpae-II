@@ -217,6 +217,82 @@ refs_html = "".join(f"<p class='ref'>{r}</p>" for r in REFS)
 g = cons.set_index("municipio_nome")
 fig_src = lambda n: f"../figuras/{n}"
 
+# ----------------------------------------------------------------------------- resumo (≤ 200 palavras)
+RESUMO = (
+    "Esta pesquisa responde: como se distribui a atividade exportadora da Paraíba entre municípios, produtos e destinos "
+    "de 2021 a 2026, e quais etapas e barreiras à exportação por pequenas e médias empresas são documentadas em fontes "
+    f"oficiais e institucionais? Os dados vêm do Comex Stat/MDIC (2021–2025 por município e produto; 2026, parcial, por "
+    f"município e destino) e de {NDOC} documentos do Sebrae, da ApexBrasil, do Siscomex e da CNI. O método combina análise "
+    "descritiva reprodutível em Python — razão de concentração (CR3), índice Hirschman-Herfindahl (HHI) e frequência de "
+    "registro — e sistematização documental das barreiras em seis categorias. A Paraíba exportou "
+    f"US$ {br(TOT / 1e9, 2)} bilhão FOB entre 2021 e 2025; três municípios concentram {br(CR3M)}% do valor e três produtos, "
+    f"{br(CR3P)}%. Sem o coque de petróleo, o núcleo produtivo local cresceu {br(VAR_SC)}% no período. Os {len(inter)} "
+    f"municípios exportadores intermitentes somam {br(PCT_INTER)}% do valor. Nas fontes, a barreira "
+    f"financeira é a mais mencionada ({br(fqi.participacao_pct['Financeira'])}% das menções) e a capacitação, a mais "
+    f"disseminada ({br(fqi.frequencia_fontes_pct['Capacitação'], 0)}% das fontes). Recomenda-se ao CORECON-PB focalizar "
+    "municípios e produtos da margem, combinar ações de entrada e de manutenção no mercado externo, estruturar "
+    "oficinas que cubram as seis categorias de barreira e usar o portal do projeto como canal de orientação."
+)
+N_PALAVRAS_RESUMO = len(RESUMO.split())
+if N_PALAVRAS_RESUMO > 200:
+    sys.exit(f"Resumo com {N_PALAVRAS_RESUMO} palavras (limite: 200)")
+PALAVRAS_CHAVE = "Exportações; Paraíba; concentração; pequenas e médias empresas; barreiras à exportação."
+
+# ----------------------------------------------------------------------------- Apêndice B: fichas dos indicadores
+CAMPOS = ["Nome", "Notação", "Fórmula", "Unidade de medida", "Fonte e cobertura", "Interpretação econômica", "Limitações e ressalvas"]
+FICHAS = [
+    ("Valor exportado anual", "FOB<sub>m,t</sub>", "FOB<sub>m,t</sub> = Σ<sub>p</sub> FOB<sub>m,p,t</sub>, soma do valor FOB do município <i>m</i> em todos os produtos <i>p</i> no ano <i>t</i>",
+     "US$ FOB correntes (nominais)", f"Comex Stat/MDIC, exportação por município; 2021–2025 (anos completos) e 2026 (parcial, extração em 22/10/2026); {len(mun)} municípios",
+     "Escala da atividade exportadora do município, do produto ou do estado; base de todos os demais indicadores",
+     "Valores nominais, sem deflator nem ajuste cambial; atribuídos ao domicílio fiscal do exportador, não ao local de produção; 2026 não é comparável aos anos completos"),
+    ("Participação no total", "s<sub>i</sub>", "s<sub>i</sub> = 100 × FOB<sub>i</sub> ÷ FOB<sub>PB</sub>, em que <i>i</i> é um município, produto SH4 ou país de destino",
+     "% do valor FOB estadual", "Comex Stat/MDIC; municípios e produtos em 2021–2025 (acumulado); destinos em 2026 (parcial)",
+     "Peso relativo de cada unidade; insumo do CR3 e do HHI",
+     "Alta participação não equivale a muitas empresas; a base não informa o número de exportadores por unidade"),
+    ("Razão de concentração", "CR3 (CR5 para destinos)", "CR<sub>k</sub> = soma das <i>k</i> maiores participações s<sub>i</sub>",
+     "% (0 a 100)", f"Comex Stat/MDIC; CR3 municipal e por produto em 2021–2025; CR5 de destinos em 2026",
+     f"Quanto mais perto de 100%, mais o valor depende de poucas unidades. Resultado: CR3 municipal {br(CR3M)}%, por produto {br(CR3P)}%",
+     "Ignora a distribuição fora das k maiores unidades; calculado sobre as participações exatas, não sobre as arredondadas"),
+    ("Índice Hirschman-Herfindahl", "HHI", "HHI = Σ s<sub>i</sub>², com s<sub>i</sub> em pontos percentuais",
+     "Pontos, de 0 a 10.000", "Comex Stat/MDIC; municípios e produtos (com e sem coque) em 2021–2025; destinos em 2026",
+     f"&lt; 1.500 baixa, 1.500–2.500 moderada, &gt; 2.500 alta concentração (U.S. DOJ; FTC, 2010). Resultado: municipal {br(HHIM, 0)}, produtos {br(HHIP, 0)}, destinos {br(HHID, 0)}",
+     "Faixas importadas da análise antitruste, usadas como referência descritiva; sensível ao nível de agregação (SH4)"),
+    ("Frequência de registro", "A<sub>m</sub>", "A<sub>m</sub> = número de anos de 2021 a 2025 com FOB<sub>m,t</sub> &gt; 0",
+     "Anos (0 a 5)", f"Comex Stat/MDIC; 2021–2025; {len(c)} municípios exportadores",
+     f"5 = exportação regular; 1 a 4 = intermitente (margem extensiva frágil). Proxy indireta de firmas de menor porte. Resultado: {len(inter)} intermitentes, {br(PCT_INTER)}% do valor",
+     "Não identifica porte nem número de empresas; um município intermitente pode refletir uma única operação"),
+    ("Diversificação", "N<sub>SH4</sub>, N<sub>países</sub>", "Número de posições SH4 distintas exportadas pelo município (2021–2025) e número de países de destino (2026)",
+     "Contagem", "Comex Stat/MDIC; produtos em 2021–2025; destinos em 2026 (parcial)",
+     f"Maior número indica pauta menos dependente de um produto ou mercado. Resultado: {UM_SH4} municípios com um único SH4; mediana de {br(MED_PAISES, 0)} destinos",
+     "Conta presença, não peso: um produto marginal pesa o mesmo que o principal; as bases não ligam produto a destino"),
+    ("Preço médio implícito", "P<sub>m,p,t</sub>", "P = FOB ÷ kg líquido, somente quando kg &gt; 0",
+     "US$/kg", "Comex Stat/MDIC; 2021–2025 (produto) e 2026 (destino)",
+     "Valor por unidade de peso; indica a faixa de valor agregado dentro de um mesmo produto",
+     "Comparável apenas dentro do mesmo SH4; indefinido quando o peso é zero; valores extremos mantidos e lidos com cautela"),
+    ("Frequência de barreiras", "F<sub>c</sub>", f"F<sub>c</sub> = menções da categoria <i>c</i> ÷ {NDOC} documentos analisados; complementada pela participação (menções ÷ {NMEN}) e pela frequência por fontes distintas (fontes que citam ÷ {NFON})",
+     "Menções por documento; %", f"{NDOC} documentos do Sebrae, da ApexBrasil, do Portal Único Siscomex/Receita Federal e da CNI; {NMEN} registros na contagem",
+     f"Categorias mais documentadas orientam o conteúdo do roteiro e das oficinas. Resultado: financeira {br(fqi.participacao_pct['Financeira'])}% das menções; capacitação em {br(fqi.frequencia_fontes_pct['Capacitação'], 0)}% das fontes",
+     f"Frequência documental, não incidência entre PMEs paraibanas; {CNI} dos {NMEN} registros vêm da CNI (2025); bases percentuais da CNI diferem entre perguntas"),
+]
+fichas_html = "".join(
+    f"<div class='bloco ficha'><p class='legenda'>Ficha B.{i} – {f[0]}</p><table class='ficha'><tbody>"
+    + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in zip(CAMPOS, f)) + "</tbody></table></div>"
+    for i, f in enumerate(FICHAS, 1))
+
+# ----------------------------------------------------------------------------- Apêndice C: tabela de alterações
+ALTERACOES = [
+    ("Recorte temporal", "Série a partir de 2015 (E03)", "2021–2025 completos e 2026 parcial", "Foco no período pós-pandemia e compatibilidade com a capacidade de tratamento da equipe", "Seção 3.1"),
+    ("Trilha de dados", "Entrevistas com empresários previstas no plano (E03)", "Trilha exclusivamente secundária (registros administrativos e documentos)", "Prazo e viabilidade de campo", "Seção 3.1"),
+    ("Cruzamento RAIS/CNPJ", "Universo de PMEs e razão de presença exportadora via RAIS e Cadastro CNPJ (E03, E07)", "Suprimido; intermitência municipal adotada como indicador indireto de firmas de menor porte", "Indisponibilidade temporária dos arquivos públicos da Receita Federal e prazo operacional", "Seções 3.4 e 5.4"),
+    ("Chave municipal", "Chave textual (nome sem acento + UF) (E05)", f"Compatibilizada aos {len(ibge)} municípios com código IBGE de 7 dígitos; grafias divergentes corrigidas ({lista(f'{r.municipio_nome_comex} → {r.municipio_nome_ibge}' for r in div.itertuples())})", "Permitir cruzamentos futuros com bases oficiais (13 testes)", "Seção 3.2"),
+    ("CR3 por produto", "76,8% (E07)", f"{br(CR3P)}% (participações exatas: {br(CR3P, 2)}%)", "O valor preliminar somava parcelas já arredondadas", "Seção 5.2"),
+    ("Frequência de barreiras: medidas", "Apenas menções ÷ documentos", f"Acrescidas a participação (÷ {NMEN}) e a frequência por fontes distintas (÷ {NFON})", f"Corrigir o peso da CNI ({CNI} dos {NMEN} registros)", "Seções 3.3 e 5.6"),
+    ("Frequência de barreiras: base", f"{NREG} registros codificados, sem filtro", f"{NMEN} registros na contagem; {NFORA} etapas operacionais do Siscomex excluídas", "Etapas de manual descrevem obrigações da operação, não dificuldades relatadas (15 testes)", "Seções 3.3 e 5.6"),
+    ("Objetivos e expectativas", "Três objetivos e três expectativas (X1–X3)", "Dois objetivos e duas expectativas (X1 e X2)", "Consequência da supressão do cruzamento RAIS/CNPJ", "Seções 1 e 2.3"),
+    ("Estrutura do relatório", "Versão preliminar (E07)", "Resumo, Seção 5.6 (barreiras), 5.7 (roteiro e portal), Considerações finais e Apêndices B–D", "Requisitos da Entrega 8", "Todo o documento"),
+]
+alteracoes_html = "".join(f"<tr><td>{i}</td>" + "".join(f"<td>{x}</td>" for x in a) + "</tr>" for i, a in enumerate(ALTERACOES, 1))
+
 # ----------------------------------------------------------------------------- documento
 DOC = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
@@ -251,6 +327,16 @@ ul.rec li {{ position: relative; padding-left: 0.5cm; margin-bottom: 4pt; }}
 ul.rec li::before {{ content: '•'; position: absolute; left: 0; }}
 .ref {{ text-indent: 0; text-align: left; line-height: 1.15; margin-bottom: 10pt; overflow-wrap: anywhere; }}
 .quebra {{ break-before: page; }}
+.resumo {{ break-after: page; }}
+.centro {{ text-align: center; }}
+p.sem-recuo {{ text-indent: 0; }}
+table.ficha th {{ width: 27%; font-weight: bold; border-bottom: 0.4pt solid #bbb; }}
+table.ficha td {{ border-bottom: 0.4pt solid #bbb; }}
+table.ficha tr:first-child th, table.ficha tr:first-child td {{ border-top: 1.2pt solid #000; }}
+table.ficha tr:last-child th, table.ficha tr:last-child td {{ border-bottom: 1.2pt solid #000; }}
+.ficha {{ margin-bottom: 8pt; }}
+table.alt {{ font-size: 9pt; }}
+table.alt td:first-child {{ width: 3%; }}
 .nota {{ font-size: 10pt; line-height: 1.2; text-indent: 0; }}
 a {{ color: #000; text-decoration: none; }}
 </style></head><body>
@@ -266,6 +352,12 @@ a {{ color: #000; text-decoration: none; }}
   <p>Eixo do CORECON-PB: Eixo central 7 (Empreendedorismo e novas oportunidades de atuação de pequenos/médios negócios na Paraíba) e eixos complementares 6 e 8</p>
   <p>Técnicas de Pesquisa e Análise Econômica II (PSAE00320)</p><p>Turma 01 – Período 2026.2</p><p>Prof. Alessio Tony Cavalcanti de Almeida</p></div>
   <div><p>João Pessoa, dezembro de 2026</p></div>
+</section>
+
+<section class="resumo">
+<h1 class="centro">Resumo</h1>
+<p class="sem-recuo">{RESUMO}</p>
+<p class="sem-recuo" style="margin-top:12pt"><b>Palavras-chave:</b> {PALAVRAS_CHAVE}</p>
 </section>
 
 <h1>1 Introdução</h1>
@@ -405,7 +497,7 @@ produzida, é a chave necessária para esse cruzamento.</p>
 <div class="bloco"><p class="legenda">Quadro 1 – Indicadores da pesquisa</p>
 <table><thead><tr><th style="width:22%">Indicador</th><th style="width:30%">Fórmula</th><th style="width:28%">Interpretação</th><th>Fonte</th></tr></thead>
 <tbody>{linhas_q}</tbody></table>
-<p class="fonte">Fonte: elaboração própria.</p></div>
+<p class="fonte">Fonte: elaboração própria. As fichas completas de cada indicador estão no Apêndice B.</p></div>
 <p>Quanto à ética e à LGPD, a pesquisa usa apenas dados públicos e agregados por município, produto e país, sem identificação de pessoas
 físicas. O Comex Stat não divulga dados por empresa, e os documentos institucionais analisados são públicos. Eventual cruzamento futuro
 com RAIS e CNPJ deverá usar apenas dados abertos e agregados (contagens por porte, setor e município), sem divulgar razão social, CPF de
@@ -606,14 +698,32 @@ informacional do custo de exportar das pequenas e médias empresas.</p>
 <h1 class="quebra">Referências</h1>
 {refs_html}
 
-<h1>Apêndice A – Repositório, scripts e portal</h1>
-<p>Repositório público: {REPO}. Portal: {PORTAL}. Tratamento e 57 testes de integridade: <i>codigo/E05_tratamento_dados.ipynb</i>.
+<h1 class="quebra">Apêndice A – Repositório, scripts e portal</h1>
+<p style="text-align:left">Repositório público: {REPO}. Portal: {PORTAL}. Tratamento e 57 testes de integridade: <i>codigo/E05_tratamento_dados.ipynb</i>.
 Indicadores e Figuras 1–5: <i>codigo/e07_figuras.py</i>. Chave IBGE: <i>codigo/e08_chave_ibge.py</i>. Codificação documental e
 frequência de barreiras: <i>codigo/e09_frente3_barreiras.py</i> e <i>codigo/e09_frente3_documentos.py</i>. Este relatório e a Figura 6:
 <i>codigo/e10_relatorio_final.py</i>. Dados brutos em <i>dados/brutos/</i>; tabelas tratadas e dicionário de dados em
 <i>dados/tratados/</i>; análise documental e roteiro em <i>relatorio/frente3/</i>.</p>
+<p style="text-align:left">Ordem de execução, do início ao fim: (1) <i>E05_tratamento_dados.ipynb</i>, que lê as planilhas brutas, grava as tabelas tratadas
+e roda os 57 testes; (2) <i>python codigo/e07_figuras.py dados/tratados relatorio/figuras</i>; (3) <i>python codigo/e08_chave_ibge.py
+dados</i>; (4) <i>python codigo/e09_frente3_barreiras.py dados</i> e <i>python codigo/e09_frente3_documentos.py</i>; (5) <i>python
+codigo/e10_relatorio_final.py</i>, que confere {len(CONFERE)} valores-chave e o limite de palavras do resumo; e (6) <i>node
+codigo/e10_html_para_pdf.mjs</i>, que gera o PDF e confere a extensão do corpo do texto. As instruções completas estão no README do
+repositório.</p>
 
-<h1>Apêndice B – Declaração de uso de inteligência artificial</h1>
+<h1 class="quebra">Apêndice B – Fichas dos indicadores</h1>
+<p>As fichas detalham os {len(FICHAS)} indicadores do Quadro 1. Os resultados citados são os da Seção 5.</p>
+{fichas_html}
+
+<h1 class="quebra">Apêndice C – Tabela de alterações e ajustes de escopo</h1>
+<p>A tabela registra as alterações metodológicas e de escopo feitas desde o plano de pesquisa (E03), passando pela qualidade dos dados
+(E05) e pela versão preliminar (E07), até esta versão final.</p>
+<div class="bloco"><p class="legenda">Quadro C.1 – Alterações entre as entregas</p>
+<table class="alt"><thead><tr><th>#</th><th>Item</th><th>Versão anterior</th><th>Versão final</th><th>Justificativa</th><th>Onde</th></tr></thead>
+<tbody>{alteracoes_html}</tbody></table>
+<p class="fonte">Fonte: elaboração própria.</p></div>
+
+<h1>Apêndice D – Declaração de uso de inteligência artificial</h1>
 <p>A equipe utilizou o assistente Claude (Anthropic) para propor a estrutura do relatório, apoiar a redação das seções a partir das
 entregas anteriores, escrever os scripts que calculam os indicadores, compatibilizam a chave municipal ao código IBGE, padronizam a
 codificação documental e geram as figuras, o portal e esta versão consolidada. Os números do texto são calculados pelos scripts a partir
@@ -622,4 +732,4 @@ das tabelas tratadas e conferidos automaticamente com os valores validados nas e
 """
 DOC = DOC.replace("CORECON-PB", '<span class="nw">CORECON-PB</span>')  # evita quebra da sigla
 (OUT / "E10_equipe03_final.html").write_text(DOC, encoding="utf-8")
-print(f"ok: {len(CONFERE)} valores conferidos; HTML e Figura 6 gravados.")
+print(f"ok: {len(CONFERE)} valores conferidos; resumo com {N_PALAVRAS_RESUMO} palavras; HTML e Figura 6 gravados.")
